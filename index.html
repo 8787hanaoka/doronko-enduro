@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>どろんこエンデューロ</title>
+<meta name="claude:search" content="どろんこエンデューロは、デフォルメしたライダーがバイクで山の森を走る3Dのレースゲームです。バイクは自動で進み、左右とアクションとダッシュだけで、木をよけ、丸太や岩を越え、泥や急坂を抜けてゴールを目指します。雨で路面が変わり、イノシシやクマも出ます。オフロードバイク、エンデューロのカジュアルゲームです。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+:root{--o:#ff7a1a;--g:#35c96a;--ink:#3a2a1a;--f:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Yu Gothic UI","Hiragino Sans","Noto Sans JP","Meiryo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:var(--f);font-weight:800;user-select:none;-webkit-user-select:none}
+#c,#hud,#touch{touch-action:none}.ov{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+.st{text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 0 var(--ink)}
+#hud{position:fixed;inset:0;pointer-events:none}
+#rank{position:absolute;left:12px;top:8px;font-size:34px;line-height:1}#rank small{font-size:15px}
+#stam{position:absolute;left:12px;top:50px;width:min(38vw,200px)}
+#stam b{font-size:12px;display:block;margin-bottom:2px}
+#stam i{display:block;height:14px;border-radius:9px;border:2.5px solid var(--ink);background:#5a4a3a;overflow:hidden}
+#stam u{display:block;height:100%;width:100%;background:linear-gradient(#8ff0a0,#35c96a);transition:background .2s}
+#stam.low u{background:linear-gradient(#ffb0a0,#f0503a);animation:bl .4s infinite alternate}
+@keyframes bl{to{opacity:.45}}
+#fx{position:absolute;left:12px;top:86px;display:flex;flex-direction:column;gap:3px;align-items:flex-start}#fx span{font-size:12px;background:var(--o);border:2px solid var(--ink);border-radius:12px;padding:1px 9px}
+#time{position:absolute;right:58px;top:10px;font-size:22px;font-variant-numeric:tabular-nums}
+#snd{position:absolute;right:8px;top:6px;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font-size:18px;pointer-events:auto}
+#prog{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(34vw,300px);height:8px;border-radius:5px;background:rgba(58,42,26,.55);border:2px solid var(--ink)}
+#prog i{position:absolute;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--ink)}
+#prog i.me{width:18px;height:18px;top:-7px;margin-left:-9px;z-index:2}
+#slope{position:absolute;right:12px;top:48px;font-size:20px}
+#banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);white-space:normal;width:max-content;max-width:92vw;text-align:center;line-height:1.2;font-size:clamp(17px,4.2vw,30px);padding:6px 18px;border-radius:30px;background:rgba(58,42,26,.82);border:3px solid #fff;opacity:0;transition:opacity .3s}
+#banner.on{opacity:1}
+#pop{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(30px,8vw,64px);opacity:0}
+#pop.go{animation:pop .9s ease-out}
+#pop.nice{color:#7dff9a}#pop.bad{color:#ff9a7a}#pop.ok{color:#ffe36a}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+#sub{position:absolute;left:50%;top:34%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(14px,3.4vw,22px);opacity:0;transition:opacity .25s}
+#sub.on{opacity:1}
+#hud.prac #banner{top:50px;white-space:normal;width:min(92vw,620px);text-align:center;font-size:clamp(13px,2.6vw,18px);padding:4px 14px;border-width:2px}#hud.prac #pop{top:68%;font-size:clamp(22px,5vw,40px)}#hud.prac #sub{top:76%}
+#bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:var(--ink);padding:8px 14px;border-radius:18px;border:3px solid var(--ink);font-size:clamp(15px,3.6vw,22px);white-space:nowrap}
+#bubble:after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+#cnt{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(70px,22vw,150px)}
+#splats{position:absolute;inset:0;overflow:hidden}
+#splats i{position:absolute;border-radius:47% 53% 44% 56%/55% 45% 58% 42%;background:radial-gradient(circle at 40% 35%,#7a5433,#4d321d 70%);transition:opacity 1.2s,transform 2.8s;box-shadow:inset -4px -6px 0 rgba(0,0,0,.18)}
+#haze{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(226,198,140,.95),rgba(226,198,140,.75));opacity:0}
+#touch{position:fixed;inset:0;pointer-events:none}
+#touch button{position:absolute;pointer-events:auto;border:3px solid var(--ink);color:#fff;font:800 15px/1.15 var(--f);border-radius:50%;background:rgba(255,255,255,.3);text-shadow:0 2px 0 var(--ink);touch-action:none}
+#touch button.dn{background:rgba(255,255,255,.7);transform:scale(.94)}
+#bl,#br{bottom:max(16px,env(safe-area-inset-bottom));width:92px;height:92px;font-size:38px!important}
+#bl{left:max(12px,env(safe-area-inset-left))}#br{right:max(12px,env(safe-area-inset-right))}
+#bu{left:50%;margin-left:calc(min(36vw,280px) / -2);bottom:max(16px,env(safe-area-inset-bottom));width:min(36vw,280px);height:84px;border-radius:44px!important;font-size:17px!important;background:rgba(53,201,106,.6)!important}
+#bd,#bd2{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 102px);width:92px;height:62px;border-radius:32px!important;background:rgba(255,122,26,.6)!important}
+#bd{right:max(12px,env(safe-area-inset-right))}#bd2{left:max(12px,env(safe-area-inset-left))}
+#ba{right:max(12px,env(safe-area-inset-right));top:max(27%,96px);width:84px;height:84px;background:rgba(224,58,26,.75)!important;font-size:13px!important}#ba.off{opacity:.3;background:rgba(90,74,58,.5)!important}#ba.has{animation:hint2 .5s infinite alternate}@keyframes hint2{to{box-shadow:0 0 0 8px rgba(255,120,80,.6)}}
+#bu.hint{animation:hint .35s infinite alternate}
+@keyframes hint{to{box-shadow:0 0 0 12px rgba(125,255,154,.7)}}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;overflow:auto}
+#title{background:linear-gradient(rgba(20,40,20,0) 30%,rgba(20,40,20,.45))}
+#logo{font-size:clamp(34px,9.5vw,84px);line-height:1.05;color:#ffe36a;letter-spacing:.02em;transform:rotate(-3deg)}
+#logo span{color:#fff}
+#logo small{display:inline-block;font-size:.34em;background:var(--o);color:#fff;border:3px solid var(--ink);border-radius:30px;padding:3px 14px;text-shadow:none;transform:rotate(3deg)}
+.btn{pointer-events:auto;font:800 clamp(20px,5vw,30px) var(--f);color:#fff;background:var(--o);border:4px solid var(--ink);border-radius:40px;padding:12px 46px;box-shadow:0 6px 0 var(--ink);text-shadow:0 2px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.card{background:rgba(255,255,255,.93);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 16px;font-size:clamp(12px,2.9vw,15px);line-height:1.6;max-width:560px;text-align:left}
+.card b{color:#d9560a}
+#result{background:rgba(20,40,20,.5)}
+#result h2{font-size:clamp(30px,8vw,58px);color:#ffe36a}
+#rbig{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}.bt{background:#fffbe9;color:var(--ink);border:4px solid var(--ink);border-radius:16px;padding:6px 16px;min-width:104px;display:flex;flex-direction:column;align-items:center}.bt small{font-weight:800;font-size:13px}.bt b{font-size:clamp(26px,7vw,42px);line-height:1.1;font-weight:900}.bt i{font-style:normal;font-weight:900;color:#e0262e;font-size:14px}.bt i.first{color:#2f7f3a}.bt.new{border-color:#e0262e;box-shadow:0 0 0 4px rgba(224,38,46,.4);animation:recblink .7s steps(1) infinite}@keyframes recblink{50%{border-color:#ffd23a;box-shadow:0 0 0 4px rgba(255,210,58,.55)}}@media (max-height:430px){.bt{padding:2px 12px}.bt b{font-size:24px}}
+#rlist{min-width:min(86vw,380px)}
+#rlist div{display:flex;justify-content:space-between;gap:16px}
+#rlist .me{color:#d9560a}
+#score{min-width:min(86vw,380px)}#score div,#rkbody div{display:flex;justify-content:space-between;gap:16px}#score .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-size:1.25em;font-weight:900}#score .neg{color:#c0392b}#score .new{color:#d9560a;font-weight:900}#rkbody{min-width:min(86vw,420px);text-align:left}#rkbody b{display:block;margin-top:4px}#rkc,#sflag,#sname,#slang,#snum{font:800 15px var(--f);padding:4px 8px;border:3px solid var(--ink);border-radius:10px;max-width:86vw}#ranking,#setup{background:rgba(20,30,20,.55);z-index:30}
+#courses,#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(94vw,640px)}
+@media (min-width:600px){#courses,#stages{grid-template-columns:repeat(3,minmax(0,1fr));width:min(96vw,900px)}}
+#title,#result,#intro,#garage{touch-action:pan-y;justify-content:flex-start}.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
+#result>.row,#intro>.row,#garage>#gclose{position:sticky;bottom:0;z-index:3;flex-shrink:0}#result>.row,#intro>.row{padding:8px 14px 6px;border-radius:26px;background:rgba(20,40,20,.72)}
+#result>*,#intro>*,#garage>*{flex-shrink:0}
+#howbtn{pointer-events:auto;font:800 13px var(--f);color:var(--ink);background:#ffe36a;border:3px solid var(--ink);border-radius:20px;padding:4px 14px}
+.crs{pointer-events:auto;text-align:left;font:800 13px/1.35 var(--f);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;box-shadow:0 5px 0 var(--ink);cursor:pointer;display:flex;flex-direction:column}
+.crs.hard{background:#3a2020;color:#fff}.crs.hard b{color:#ff8a4a}.crs.hard b:after{content:' HARD';font-size:.6em;background:#e03a1a;color:#fff;border-radius:8px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.tier{grid-column:1/-1;font:900 16px var(--f);color:#fff;text-shadow:0 2px 0 var(--ink);border-radius:12px;padding:3px 12px;text-align:left;border:3px solid var(--ink)}.tier.t0{background:#2e9e55}.tier.t1{background:#e0a020}.tier.t2{background:#c8321a}.tier.t3{background:#3a1650}
+#courses .crs.t0{background:#f2fff0;border-color:#1f7a3c}#courses .crs.t1{background:#fff4d0;border-color:#a06a00}#courses .crs.t1 b{color:#a05a00}#courses .crs.hard b:after{content:none}
+.tag{align-self:flex-start;font:900 10px var(--f);font-style:normal;color:#fff;border-radius:8px;padding:1px 8px;margin:1px 0}.crs.t0 .tag{background:#2e9e55}.crs.t1 .tag{background:#e0a020}.crs.t2 .tag{background:#e03a1a}.crs.t3 .tag{background:#7a2ad0}#courses .crs.t3{background:#2a1838;border-color:#b06aff}#courses .crs.t3 b{color:#ffd23a}#courses .crs.t3 span,#courses .crs.t3 em{color:#e8dcf5}
+.crs:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.crs b{font-size:clamp(15px,3.6vw,19px);color:#d9560a}.crs span{font-size:12px}.crs em{font-style:normal;font-size:11px;opacity:.7}.crs em u{text-decoration:none;color:#d9560a;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.btn.sm{font-size:clamp(14px,3.6vw,20px);padding:9px 18px;box-shadow:0 5px 0 var(--ink)}
+#rcourse{font-size:16px;padding:0 46px}#place{position:absolute;left:50%;top:33%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(20px,5vw,34px);color:#fff;padding:4px 22px;border-top:3px solid #ffd23a;border-bottom:3px solid #ffd23a;background:rgba(20,30,50,.55);opacity:0;pointer-events:none}#place.on{animation:placeIn 3.6s ease both}@keyframes placeIn{0%{opacity:0;letter-spacing:.4em}12%{opacity:1;letter-spacing:.06em}80%{opacity:1}100%{opacity:0}}@media (max-height:430px){#place{top:37%;font-size:20px}}#setup,#ranking{background:rgba(22,32,22,.93)}
+#intro,#garage{background:rgba(20,40,20,.55)}#intro h2,#garage h2{font-size:clamp(24px,6vw,44px);color:#ffe36a}
+.pill{pointer-events:auto;font:800 13px var(--f);color:var(--ink);background:#ffe36a;border:3px solid var(--ink);border-radius:20px;padding:4px 14px;cursor:pointer}.pill:disabled{opacity:.45}
+#modes .btn{background:#8a7a66}#modes .btn.on{background:var(--o)}
+#money{font-size:16px}.crs.lock{opacity:.55;background:#ddd}
+.tro{font-style:normal;display:inline-block;border:2px solid var(--ink);border-radius:10px;padding:0 7px;font-size:12px;color:var(--ink);background:#ffd23a}.tro.t2{background:#d8dde3}.tro.t3{background:#d9965a}.tro.t4{background:#9fe0a8}
+input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:10px;padding:3px 8px;margin:2px;user-select:text;-webkit-user-select:text;max-width:9em;background:#fff;color:var(--ink)}
+#tc{max-width:13em}hr{border:0;border-top:2px dashed var(--ink);margin:8px 0}#gmsg{color:#c0301a}
+#glabel{position:absolute;transform:translate(-50%,-100%);font-size:14px;white-space:nowrap}
+#adslot{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);pointer-events:auto}
+#code{user-select:all;-webkit-user-select:all;font-size:1.2em}
+@media (max-height:430px){.crs{padding:3px 10px;font-size:11px}.crs span{font-size:10.5px}.ov{gap:5px}.card{line-height:1.4;padding:6px 14px}#logo{font-size:clamp(22px,5vw,34px);line-height:1}#logo br{display:none}.btn{padding:8px 40px}#bl,#br{width:108px;height:108px;font-size:44px!important;bottom:max(10px,env(safe-area-inset-bottom))}#bu{width:min(46vw,420px);margin-left:calc(min(46vw,420px) / -2);height:80px;bottom:max(10px,env(safe-area-inset-bottom));font-size:19px!important;background:rgba(53,201,106,.42)!important}#bd,#bd2{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 116px);height:70px;width:min(24vw,210px);font-size:18px!important}#ba{width:96px;height:96px;top:max(14%,52px);font-size:14px!important}#banner,#hud.prac #banner{top:28px;font-size:clamp(13px,2.5vw,18px);padding:2px 14px;border-width:2px;max-width:62vw}#pop,#hud.prac #pop{top:92px;font-size:clamp(22px,4.6vw,36px)}#sub,#hud.prac #sub{top:108px;font-size:14px}#hud.prac #pop{top:112px;font-size:clamp(20px,3.6vw,28px)}#hud.prac #sub{top:134px}#stam{width:min(24vw,170px)}}
+#touch.prac #bl,#touch.prac #br{display:none}#touch.prac #bd,#touch.prac #bd2{bottom:max(14px,env(safe-area-inset-bottom))!important;height:84px!important}
+#snum{width:5.5em;text-align:center}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="haze"></div><div id="splats"></div>
+  <div id="rank" class="st">4<small>位 / 4</small></div>
+  <div id="stam"><b class="st">体力</b><i><u></u></i></div>
+  <div id="fx"></div>
+  <div id="prog"></div>
+  <div id="time" class="st">0:00.0</div>
+  <div id="slope" class="st" hidden></div>
+  <div id="banner"></div>
+  <div id="pop" class="st"></div>
+  <div id="sub" class="st"></div>
+  <div id="place" class="st"></div><div id="bubble" hidden>つかれた…たすけて〜</div>
+  <div id="cnt" class="st" hidden></div>
+  <div id="glabel" class="st" hidden></div>
+  <div id="adslot"></div>
+</div>
+<button id="snd" aria-label="音">🔊</button>
+<div id="touch" hidden>
+  <button id="bl">◀</button><button id="br">▶</button>
+  <button id="bd2">ダッシュ</button><button id="bd">ダッシュ</button><button id="bu">アクション</button><button id="ba" class="off">攻撃</button>
+</div>
+<div id="title" class="ov">
+  <div id="logo" class="st">どろんこ<br><span>エンデューロ</span></div>
+  <div class="row"><button id="howbtn">？ あそびかた</button><button id="atkbtn" class="pill">攻撃：あり</button><button id="linebtn" class="pill">緑のライン：あり</button><button id="rankbtn" class="pill">ランキング</button><button id="setbtn" class="pill">名前とゼッケン</button><button id="langbtn" class="pill">🌐 LANGUAGE</button></div>
+  <div class="card" id="how" hidden>
+    バイクは<b>自動で進む</b>。山の中を、木をよけて走れ！<br>
+    ・<b>左右</b>：よける、ラインをえらぶ<br>
+    ・<b>アクション</b>：丸太と岩の手前、<b>緑のジャンプ台</b>の上で押すと飛び越える<br>
+    ・<b>小さい切り株と小さい岩</b>：目印はないが、アクションで飛び越えられる。木と大きい岩はよける<br>
+    ・<b>ダッシュ</b>：体力を使って加速。急坂と泥で使う<br>
+    ・<b>アイテム</b>：おにぎり、ドリンク、マッドタイヤ、ロングサス、パワー、捨てレンズ<br>
+    ・<b>緑のライン なし</b>（上級者向け）：目印とジャンプ台が消える。手前でアクションして前輪を当て、「今だ！」でダッシュする2段階ジャンプで越える。決めるたびに加速が積み上がり（5段まで）、失敗すると元にもどる<br>
+    ・<b>攻撃あり</b>：赤い輪のアイテム（泥だんご、ルースト、イノシシ笛）をひろって、<b>攻撃ボタン</b>（右上、キーボードは C）で使う。うしろからの泥だんごは横によける<br>
+    ・<b>ハードとスーパーハード</b>：激坂は途中で力つきる。ボタン連打で押して登れ。登った先の観客の前でウィリーすると得点。スーパーハードは<b>ヘルプ</b>をひろうと、右上のボタンで観客が押してくれる<br>
+    ・<b>止まったとき</b>（泥、亀の子、壁、バテた）：ボタン連打<br>
+    <span id="keys">キーボード：← → ／ スペース＝アクション ／ ↑ か Shift＝ダッシュ ／ C＝攻撃</span>
+  </div>
+  <div class="row" id="modes"><button class="btn sm" data-m="story">ストーリー</button><button class="btn sm" data-m="free">コースで遊ぶ</button><button class="btn sm" data-m="friend">友達と遊ぶ</button><button class="btn sm" id="pracbtn">練習モード</button></div>
+  <div id="p-story"><div class="row"><span class="st" id="aim" style="color:#ffd23a">めざせ世界一！</span><span class="st" id="money"></span><button id="garbtn" class="pill">ガレージ</button></div><div id="stages" class="grid"></div></div>
+  <div id="p-free" hidden><div id="courses" class="grid"></div></div>
+  <div id="p-friend" class="card" hidden>
+    あなたの名前 <input id="pname" maxlength="8" placeholder="なまえ"><br>
+    <b>交代で対戦</b>：1台を回して、同じコースのタイムで勝負<br>
+    人数 <select id="tn"><option>2</option><option>3</option><option>4</option></select>　コース <select id="tc"></select><br>
+    <span id="tnames"></span><br><button id="tgo" class="pill">はじめる</button>
+    <hr>
+    <b>合言葉で対戦</b>：はなれた友達と。「コースで遊ぶ」のゴールのあとに出る合言葉を送り合う<br>
+    <input id="gcode" placeholder="友達の合言葉" size="16"> <button id="ggo" class="pill">ゴーストと走る</button><div id="gmsg"></div>
+  </div>
+</div>
+<div id="intro" class="ov" hidden>
+  <h2 class="st" id="ititle"></h2>
+  <div class="card" id="ibody"></div>
+  <div class="row"><button id="igo" class="btn">出走</button><button id="iback" class="btn sm">もどる</button></div>
+</div>
+<div id="garage" class="ov" hidden>
+  <h2 class="st">ガレージ</h2>
+  <div class="card" id="gbody"></div>
+  <button id="gclose" class="btn sm">もどる</button>
+</div>
+<div id="result" class="ov" hidden>
+  <div class="st" id="rcourse"></div>
+  <h2 class="st" id="rtitle">ゴール！</h2>
+  <div id="rbig"></div>
+  <div class="card" id="rlist"></div>
+  <div class="card" id="score"></div>
+  <div class="card" id="aru"></div>
+  <div class="card" id="rextra" hidden></div>
+  <div class="row"><button id="again" class="btn sm">もう一回</button><button id="next" class="btn sm">つぎのコース</button><button id="menu" class="btn sm">メニュー</button></div>
+</div>
+<div id="ranking" class="ov" hidden>
+  <h2 class="st">ランキング</h2>
+  <select id="rkc"></select>
+  <div class="card" id="rkbody"></div>
+  <button id="rkclose" class="btn sm">もどる</button>
+</div>
+<div id="setup" class="ov" hidden>
+  <h2 class="st">ライダー登録</h2>
+  <div class="card">
+    <span>名前</span> <input id="sname" maxlength="8" placeholder="なまえ"><br>
+    <span>ゼッケン</span> <input id="snum" inputmode="numeric" maxlength="3" placeholder="1〜999"><br>
+    <span>LANGUAGE</span> <select id="slang"></select><br>
+    <span>国</span> <select id="sflag"></select><br>
+    <small>名前と旗はベストレコードとランキングに、ゼッケンは背中とバイクに出ます。あとから変えられます。</small>
+  </div>
+  <button id="sok" class="btn sm">決定</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
