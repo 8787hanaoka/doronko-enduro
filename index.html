@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>どろんこエンデューロ</title>
 <meta name="claude:search" content="どろんこエンデューロは、デフォルメしたライダーがバイクで山の森を走る3Dのレースゲームです。バイクは自動で進み、左右とアクションとダッシュだけで、木をよけ、丸太や岩を越え、泥や急坂を抜けてゴールを目指します。雨で路面が変わり、イノシシやクマも出ます。オフロードバイク、エンデューロのカジュアルゲームです。">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 :root{--o:#ff7a1a;--g:#35c96a;--ink:#3a2a1a;--f:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Yu Gothic UI","Hiragino Sans","Noto Sans JP","Meiryo",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -46,12 +46,12 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 #touch{position:fixed;inset:0;pointer-events:none}
 #touch button{position:absolute;pointer-events:auto;border:3px solid var(--ink);color:#fff;font:800 15px/1.15 var(--f);border-radius:50%;background:rgba(255,255,255,.3);text-shadow:0 2px 0 var(--ink);touch-action:none}
 #touch button.dn{background:rgba(255,255,255,.7);transform:scale(.94)}
-#bl,#br{bottom:max(16px,env(safe-area-inset-bottom));width:92px;height:92px;font-size:38px!important}
+#bl,#br{bottom:max(16px,env(safe-area-inset-bottom));width:104px;height:104px;font-size:42px!important}#bl::before,#br::before,#bd::before,#bd2::before{content:"";position:absolute;inset:-7px;border-radius:14px}
 #bl{left:max(12px,env(safe-area-inset-left))}#br{right:max(12px,env(safe-area-inset-right))}
-#bu{left:50%;margin-left:calc(min(36vw,280px) / -2);bottom:max(16px,env(safe-area-inset-bottom));width:min(36vw,280px);height:84px;border-radius:44px!important;font-size:17px!important;background:rgba(53,201,106,.6)!important}
-#bd,#bd2{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 102px);width:92px;height:62px;border-radius:32px!important;background:rgba(255,122,26,.6)!important}
+#bu{left:50%;margin-left:calc(min(34vw,280px) / -2);bottom:max(16px,env(safe-area-inset-bottom));width:min(34vw,280px);height:84px;border-radius:44px!important;font-size:17px!important;background:rgba(53,201,106,.6)!important}
+#bd,#bd2{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 112px);width:104px;height:72px;border-radius:32px!important;background:rgba(255,122,26,.6)!important}
 #bd{right:max(12px,env(safe-area-inset-right))}#bd2{left:max(12px,env(safe-area-inset-left))}
-#ba{right:max(12px,env(safe-area-inset-right));top:max(27%,96px);width:84px;height:84px;background:rgba(224,58,26,.75)!important;font-size:13px!important}#ba.off{opacity:.3;background:rgba(90,74,58,.5)!important}#ba.has{animation:hint2 .5s infinite alternate}@keyframes hint2{to{box-shadow:0 0 0 8px rgba(255,120,80,.6)}}
+#bh{right:max(12px,env(safe-area-inset-right));top:calc(max(27%,96px) + 94px);width:84px;height:84px;background:rgba(40,150,90,.8)!important;font-size:13px!important}#bh.off{opacity:.3;background:rgba(90,74,58,.5)!important}#bh.has{animation:hint3 .5s infinite alternate}@keyframes hint3{to{box-shadow:0 0 0 8px rgba(120,255,170,.6)}}#ba{right:max(12px,env(safe-area-inset-right));top:max(27%,96px);width:84px;height:84px;background:rgba(224,58,26,.75)!important;font-size:13px!important}#ba.off{opacity:.3;background:rgba(90,74,58,.5)!important}#ba.has{animation:hint2 .5s infinite alternate}@keyframes hint2{to{box-shadow:0 0 0 8px rgba(255,120,80,.6)}}
 #bu.hint{animation:hint .35s infinite alternate}
 @keyframes hint{to{box-shadow:0 0 0 12px rgba(125,255,154,.7)}}
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;overflow:auto}
@@ -95,9 +95,27 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
 #glabel{position:absolute;transform:translate(-50%,-100%);font-size:14px;white-space:nowrap}
 #adslot{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);pointer-events:auto}
 #code{user-select:all;-webkit-user-select:all;font-size:1.2em}
-@media (max-height:430px){.crs{padding:3px 10px;font-size:11px}.crs span{font-size:10.5px}.ov{gap:5px}.card{line-height:1.4;padding:6px 14px}#logo{font-size:clamp(22px,5vw,34px);line-height:1}#logo br{display:none}.btn{padding:8px 40px}#bl,#br{width:108px;height:108px;font-size:44px!important;bottom:max(10px,env(safe-area-inset-bottom))}#bu{width:min(46vw,420px);margin-left:calc(min(46vw,420px) / -2);height:80px;bottom:max(10px,env(safe-area-inset-bottom));font-size:19px!important;background:rgba(53,201,106,.42)!important}#bd,#bd2{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 116px);height:70px;width:min(24vw,210px);font-size:18px!important}#ba{width:96px;height:96px;top:max(14%,52px);font-size:14px!important}#banner,#hud.prac #banner{top:28px;font-size:clamp(13px,2.5vw,18px);padding:2px 14px;border-width:2px;max-width:62vw}#pop,#hud.prac #pop{top:92px;font-size:clamp(22px,4.6vw,36px)}#sub,#hud.prac #sub{top:108px;font-size:14px}#hud.prac #pop{top:112px;font-size:clamp(20px,3.6vw,28px)}#hud.prac #sub{top:134px}#stam{width:min(24vw,170px)}}
+@media (max-height:430px){.crs{padding:3px 10px;font-size:11px}.crs span{font-size:10.5px}.ov{gap:5px}.card{line-height:1.4;padding:6px 14px}#logo{font-size:clamp(22px,5vw,34px);line-height:1}#logo br{display:none}.btn{padding:8px 40px}#bl,#br{width:118px;height:118px;font-size:46px!important;bottom:max(8px,env(safe-area-inset-bottom))}#bu{width:min(46vw,420px);margin-left:calc(min(46vw,420px) / -2);height:80px;bottom:max(10px,env(safe-area-inset-bottom));font-size:19px!important;background:rgba(53,201,106,.42)!important}#bd,#bd2{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 126px);height:76px;width:min(25vw,220px);font-size:18px!important}#ba{width:96px;height:46px;top:48px;font-size:13px!important}#bh{width:96px;height:46px;top:98px;font-size:13px!important}#banner,#hud.prac #banner{top:28px;font-size:clamp(13px,2.5vw,18px);padding:2px 14px;border-width:2px;max-width:62vw}#pop,#hud.prac #pop{top:92px;font-size:clamp(22px,4.6vw,36px)}#sub,#hud.prac #sub{top:108px;font-size:14px}#hud.prac #pop{top:112px;font-size:clamp(20px,3.6vw,28px)}#hud.prac #sub{top:134px}#stam{width:min(24vw,170px)}}
 #touch.prac #bl,#touch.prac #br{display:none}#touch.prac #bd,#touch.prac #bd2{bottom:max(14px,env(safe-area-inset-bottom))!important;height:84px!important}
 #snum{width:5.5em;text-align:center}</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="どろんこ">
+<meta name="theme-color" content="#bfe3f5">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>html{touch-action:manipulation;-webkit-text-size-adjust:100%}body{-webkit-touch-callout:none;overscroll-behavior:none}</style>
+<script>
+// iPhone の Safari：音は画面にふれるまで鳴らない。途中で別のアプリに行くと音が止まるので、ふれたときに鳴らし直す。
+(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var all=[];function W(o){var c=new A(o);all.push(c);return c}W.prototype=A.prototype;window.AudioContext=W;window.webkitAudioContext=W;
+function wake(){all.forEach(function(c){if(c.state!=='running'){try{c.resume()}catch(e){}}})}
+['touchend','pointerup','keydown'].forEach(function(t){addEventListener(t,wake,true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
+// 2本指で画面が拡大するのを止める
+document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
+</script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -120,7 +138,7 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
 <button id="snd" aria-label="音">🔊</button>
 <div id="touch" hidden>
   <button id="bl">◀</button><button id="br">▶</button>
-  <button id="bd2">ダッシュ</button><button id="bd">ダッシュ</button><button id="bu">アクション</button><button id="ba" class="off">攻撃</button>
+  <button id="bd2">ダッシュ</button><button id="bd">ダッシュ</button><button id="bu">アクション</button><button id="ba" class="off">攻撃</button><button id="bh" class="off" hidden>ヘルプ</button>
 </div>
 <div id="title" class="ov">
   <div id="logo" class="st">どろんこ<br><span>エンデューロ</span></div>
@@ -131,10 +149,11 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
     ・<b>アクション</b>：丸太と岩の手前、<b>緑のジャンプ台</b>の上で押すと飛び越える<br>
     ・<b>小さい切り株と小さい岩</b>：目印はないが、アクションで飛び越えられる。木と大きい岩はよける<br>
     ・<b>ダッシュ</b>：体力を使って加速。急坂と泥で使う<br>
+    ・<b>ドリフト</b>：ダッシュしながら左右に動く。その間は体力が減らず（続けて3秒まで）、クマやおまわりさんをかわせる<br>
     ・<b>アイテム</b>：おにぎり、ドリンク、マッドタイヤ、ロングサス、パワー、捨てレンズ<br>
     ・<b>緑のライン なし</b>（上級者向け）：目印とジャンプ台が消える。手前でアクションして前輪を当て、「今だ！」でダッシュする2段階ジャンプで越える。決めるたびに加速が積み上がり（5段まで）、失敗すると元にもどる<br>
     ・<b>攻撃あり</b>：赤い輪のアイテム（泥だんご、ルースト、イノシシ笛）をひろって、<b>攻撃ボタン</b>（右上、キーボードは C）で使う。うしろからの泥だんごは横によける<br>
-    ・<b>ハードとスーパーハード</b>：激坂は途中で力つきる。ボタン連打で押して登れ。登った先の観客の前でウィリーすると得点。スーパーハードは<b>ヘルプ</b>をひろうと、右上のボタンで観客が押してくれる<br>
+    ・<b>ハードとスーパーハード</b>：激坂は途中で力つきる。ボタン連打で押して登れ。登った先の観客の前でウィリーすると得点。<b>ヘルプ</b>ボタン（攻撃ボタンの下）を押すと観客が押してくれる。ハードは1つ、スーパーハードは2つ持ってスタート<br>
     ・<b>止まったとき</b>（泥、亀の子、壁、バテた）：ボタン連打<br>
     <span id="keys">キーボード：← → ／ スペース＝アクション ／ ↑ か Shift＝ダッシュ ／ C＝攻撃</span>
   </div>
