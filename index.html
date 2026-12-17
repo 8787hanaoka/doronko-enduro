@@ -69,7 +69,7 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 #rlist{min-width:min(86vw,380px)}
 #rlist div{display:flex;justify-content:space-between;gap:16px}
 #rlist .me{color:#d9560a}
-#score{min-width:min(86vw,380px)}#score div,#rkbody div{display:flex;justify-content:space-between;gap:16px}#score .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-size:1.25em;font-weight:900}#score .neg{color:#c0392b}#score .new{color:#d9560a;font-weight:900}#rkbody{min-width:min(86vw,420px);text-align:left}#rkbody b{display:block;margin-top:4px}#rkc,#sflag,#sname,#slang,#snum,#shand{font:800 15px var(--f);padding:4px 8px;border:3px solid var(--ink);border-radius:10px;max-width:86vw}#ranking,#setup{background:rgba(20,30,20,.55);z-index:30}
+#score{min-width:min(86vw,380px)}#score div,#rkbody div{display:flex;justify-content:space-between;gap:16px}#score .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-size:1.25em;font-weight:900}#score .neg{color:#c0392b}#score .new{color:#d9560a;font-weight:900}#rkbody{min-width:min(86vw,420px);text-align:left}#rkbody b{display:block;margin-top:4px}#rkc,#sflag,#sname,#slang,#snum,#sctl,#shands,#sside{font:800 15px var(--f);padding:4px 8px;border:3px solid var(--ink);border-radius:10px;max-width:86vw}#ranking,#setup{background:rgba(20,30,20,.55);z-index:30}
 #courses,#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(94vw,640px)}
 @media (min-width:600px){#courses,#stages{grid-template-columns:repeat(3,minmax(0,1fr));width:min(96vw,900px)}}
 #title,#result,#intro,#garage{touch-action:pan-y;justify-content:flex-start}.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
@@ -98,8 +98,7 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
 @media (max-height:430px){.crs{padding:3px 10px;font-size:11px}.crs span{font-size:10.5px}.ov{gap:5px}.card{line-height:1.4;padding:6px 14px}#logo{font-size:clamp(22px,5vw,34px);line-height:1}#logo br{display:none}.btn{padding:8px 40px}#bl,#br{width:118px;height:118px;font-size:46px!important;bottom:max(8px,env(safe-area-inset-bottom))}#bu{width:min(46vw,420px);margin-left:calc(min(46vw,420px) / -2);height:80px;bottom:max(10px,env(safe-area-inset-bottom));font-size:19px!important;background:rgba(53,201,106,.42)!important}#bd,#bd2{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 126px);height:76px;width:min(25vw,220px);font-size:18px!important}#ba{width:96px;height:46px;top:48px;font-size:13px!important}#bh{width:96px;height:46px;top:98px;font-size:13px!important}#banner,#hud.prac #banner{top:28px;font-size:clamp(13px,2.5vw,18px);padding:2px 14px;border-width:2px;max-width:62vw}#pop,#hud.prac #pop{top:92px;font-size:clamp(22px,4.6vw,36px)}#sub,#hud.prac #sub{top:108px;font-size:14px}#hud.prac #pop{top:112px;font-size:clamp(20px,3.6vw,28px)}#hud.prac #sub{top:134px}#stam{width:min(24vw,170px)}}
 #touch.prac #bl,#touch.prac #br{display:none}#touch.prac #bd,#touch.prac #bd2{bottom:max(14px,env(safe-area-inset-bottom))!important;height:84px!important}
 #snum{width:5.5em;text-align:center}#xfer{z-index:60;background:rgba(22,32,22,.96);justify-content:flex-start}#xfer>h2{margin-top:auto}#xclose{margin-bottom:auto}#xfer .card{width:min(92vw,460px)}#xfer textarea{width:100%;box-sizing:border-box;font:12px/1.3 monospace;word-break:break-all;border:2px solid var(--ink);border-radius:8px;padding:6px;margin-top:6px;user-select:text;-webkit-user-select:text;touch-action:auto}#xmsg{font-weight:900}#xok{background:#e8552d;color:#fff}
-#touch.one #bl,#touch.one #br,#touch.one #bd,#touch.one #bd2,#touch.one #bu{display:none}
-#touch.one #ba,#touch.one #bh{width:76px!important;height:76px!important;border-radius:50%}
+#touch.pv{z-index:70}#ctl{z-index:65;justify-content:flex-start;background:rgba(22,32,22,.72);gap:6px;padding:8px}#ctl .card{margin:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;padding:8px 12px}#ctl .seg{display:flex;gap:4px;align-items:center}#ctl .seg button{opacity:.55}#ctl .seg button.sel{opacity:1;background:#ff8a2a;color:#fff}#ctl small{flex-basis:100%}
 #stb{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:rgba(20,30,50,.22);pointer-events:none}
 #stk{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.8);border:3px solid var(--ink)}
 #stb b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 12px/1 var(--f);color:#fff;text-shadow:0 2px 0 var(--ink);opacity:.75}#stb b.u{top:-18px}#stb b.d{bottom:-18px}
@@ -150,14 +149,14 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
 </div>
 <div id="title" class="ov">
   <div id="logo" class="st">どろんこ<br><span>エンデューロ</span></div>
-  <div class="row"><button id="howbtn">？ あそびかた</button><button id="atkbtn" class="pill">攻撃：あり</button><button id="linebtn" class="pill">緑のライン：あり</button><button id="handbtn" class="pill">操作：両手</button><button id="rankbtn" class="pill">ランキング</button><button id="setbtn" class="pill">名前とゼッケン</button><button id="langbtn" class="pill">🌐 LANGUAGE</button><button id="xferbtn" class="pill">データ引き継ぎ</button></div>
+  <div class="row"><button id="howbtn">？ あそびかた</button><button id="atkbtn" class="pill">攻撃：あり</button><button id="linebtn" class="pill">緑のライン：あり</button><button id="handbtn" class="pill">操作</button><button id="rankbtn" class="pill">ランキング</button><button id="setbtn" class="pill">名前とゼッケン</button><button id="langbtn" class="pill">🌐 LANGUAGE</button><button id="xferbtn" class="pill">データ引き継ぎ</button></div>
   <div class="card" id="how" hidden>
     バイクは<b>自動で進む</b>。山の中を、木をよけて走れ！<br>
     ・<b>左右</b>：よける、ラインをえらぶ<br>
     ・<b>アクション</b>：丸太と岩の手前、<b>緑のジャンプ台</b>の上で押すと飛び越える<br>
     ・<b>小さい切り株と小さい岩</b>：目印はないが、アクションで飛び越えられる。木と大きい岩はよける<br>
     ・<b>ダッシュ</b>：体力を使って加速。急坂と泥で使う<br>
-    ・<b>片手操作</b>：最初の画面の「操作」で切りかえ。画面にふれた所がスティックになり、左右で動く、上でダッシュ、下でアクション<br>
+    ・<b>操作の選び</b>：最初の画面の「操作」で、ボタン／スティック、両手／片手、右きき／左ききを選べる。スティックは左右で動く、上でダッシュ、下でアクション<br>
     ・<b>ドリフト</b>：ダッシュしながら左右に動く。その間は体力が減らず（続けて3秒まで）、クマやおまわりさんをかわせる<br>
     ・<b>アイテム</b>：おにぎり、ドリンク、マッドタイヤ、ロングサス、パワー、捨てレンズ<br>
     ・<b>緑のライン なし</b>（上級者向け）：目印とジャンプ台が消える。手前でアクションして前輪を当て、「今だ！」でダッシュする2段階ジャンプで越える。決めるたびに加速が積み上がり（5段まで）、失敗すると元にもどる<br>
@@ -212,11 +211,20 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
     <span>ゼッケン</span> <input id="snum" inputmode="numeric" maxlength="3" placeholder="1〜999"><br>
     <span>LANGUAGE</span> <select id="slang"></select><br>
     <span>国</span> <select id="sflag"></select><br>
-    <span>操作</span> <select id="shand"><option value="0">両手（ボタン）</option><option value="1">片手（スティック）</option></select><br>
+    <span>操作</span> <select id="sctl"><option value="b">ボタン</option><option value="s">スティック</option></select> <select id="shands"><option value="2">両手</option><option value="1">片手</option></select> <select id="sside"><option value="0">右きき</option><option value="1">左きき</option></select><br>
     <small>名前と旗はベストレコードとランキングに、ゼッケンは背中とバイクに出ます。あとから変えられます。</small>
   </div>
   <button id="sok" class="btn sm">決定</button>
   <button id="sxfer" class="pill">前に遊んだデータを引き継ぐ</button>
+</div>
+<div id="ctl" class="ov" hidden>
+  <div class="card">
+    <div class="seg"><button class="pill" data-k="ctl" data-v="b">ボタン</button><button class="pill" data-k="ctl" data-v="s">スティック</button></div>
+    <div class="seg"><button class="pill" data-k="hands" data-v="2">両手</button><button class="pill" data-k="hands" data-v="1">片手</button></div>
+    <div class="seg"><button class="pill" data-k="lefty" data-v="false">右きき</button><button class="pill" data-k="lefty" data-v="true">左きき</button></div>
+    <small>下に出ているのが、レース中のボタンの場所です。</small>
+    <button id="ctlclose" class="btn sm">決定</button>
+  </div>
 </div>
 <div id="xfer" class="ov" hidden>
   <h2 class="st">データ引き継ぎ</h2>
