@@ -70,8 +70,8 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 #rlist div{display:flex;justify-content:space-between;gap:16px}
 #rlist .me{color:#d9560a}
 #score{min-width:min(86vw,380px)}#score div,#rkbody div{display:flex;justify-content:space-between;gap:16px}#score .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-size:1.25em;font-weight:900}#score .neg{color:#c0392b}#score .new{color:#d9560a;font-weight:900}#rkbody{min-width:min(86vw,420px);text-align:left}#rkbody b{display:block;margin-top:4px}#rkc,#sflag,#sname,#slang,#snum,#sctl,#shands,#sside{font:800 15px var(--f);padding:4px 8px;border:3px solid var(--ink);border-radius:10px;max-width:86vw}#ranking,#setup{background:rgba(20,30,20,.55);z-index:30}
-#courses,#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(94vw,640px)}
-@media (min-width:600px){#courses,#stages{grid-template-columns:repeat(3,minmax(0,1fr));width:min(96vw,900px)}}
+:is(#courses,#tacourses),#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(94vw,640px)}
+@media (min-width:600px){:is(#courses,#tacourses),#stages{grid-template-columns:repeat(3,minmax(0,1fr));width:min(96vw,900px)}}
 #title,#result,#intro,#garage{touch-action:pan-y;justify-content:flex-start}.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
 #result>.row,#intro>.row,#garage>#gclose{position:sticky;bottom:0;z-index:3;flex-shrink:0}#result>.row,#intro>.row{padding:8px 14px 6px;border-radius:26px;background:rgba(20,40,20,.72)}
 #result>*,#intro>*,#garage>*{flex-shrink:0}
@@ -81,8 +81,8 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 .tier{grid-column:1/-1;font:900 16px var(--f);color:#fff;text-shadow:0 2px 0 var(--ink);border-radius:12px;padding:3px 12px;text-align:left;border:3px solid var(--ink)}.tier.t0{background:#2e9e55}.tier.t1{background:#e0a020}.tier.t2{background:#c8321a}.tier.t3{background:#3a1650}
 .tier.t4{background:#111;color:#ffb21a;border-color:#ff9a1a}
 .crs.t4,.crs.t4.hard{background:#111;color:#fff;border-color:#ff9a1a;box-shadow:0 0 0 2px #ffd23a inset}.crs.t4 b{color:#ffc21a}.crs.t4 .tag{background:#ff9a1a;color:#111}
-#courses .crs.t0{background:#f2fff0;border-color:#1f7a3c}#courses .crs.t1{background:#fff4d0;border-color:#a06a00}#courses .crs.t1 b{color:#a05a00}#courses .crs.hard b:after{content:none}
-.tag{align-self:flex-start;font:900 10px var(--f);font-style:normal;color:#fff;border-radius:8px;padding:1px 8px;margin:1px 0}.crs.t0 .tag{background:#2e9e55}.crs.t1 .tag{background:#e0a020}.crs.t2 .tag{background:#e03a1a}.crs.t3 .tag{background:#7a2ad0}#courses .crs.t3{background:#2a1838;border-color:#b06aff}#courses .crs.t3 b{color:#ffd23a}#courses .crs.t3 span,#courses .crs.t3 em{color:#e8dcf5}
+:is(#courses,#tacourses) .crs.t0{background:#f2fff0;border-color:#1f7a3c}:is(#courses,#tacourses) .crs.t1{background:#fff4d0;border-color:#a06a00}:is(#courses,#tacourses) .crs.t1 b{color:#a05a00}:is(#courses,#tacourses) .crs.hard b:after{content:none}
+.tag{align-self:flex-start;font:900 10px var(--f);font-style:normal;color:#fff;border-radius:8px;padding:1px 8px;margin:1px 0}.crs.t0 .tag{background:#2e9e55}.crs.t1 .tag{background:#e0a020}.crs.t2 .tag{background:#e03a1a}.crs.t3 .tag{background:#7a2ad0}:is(#courses,#tacourses) .crs.t3{background:#2a1838;border-color:#b06aff}:is(#courses,#tacourses) .crs.t3 b{color:#ffd23a}:is(#courses,#tacourses) .crs.t3 span,:is(#courses,#tacourses) .crs.t3 em{color:#e8dcf5}
 .crs:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .crs b{font-size:clamp(15px,3.6vw,19px);color:#d9560a}.crs span{font-size:12px}.crs em{font-style:normal;font-size:11px;opacity:.7}.crs em u{text-decoration:none;color:#d9560a;white-space:nowrap}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.btn.sm{font-size:clamp(14px,3.6vw,20px);padding:9px 18px;box-shadow:0 5px 0 var(--ink)}
@@ -172,9 +172,10 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
     ・<b>止まったとき</b>（泥、亀の子、壁、バテた）：ボタン連打<br>
     <span id="keys">キーボード：← → ／ スペース＝アクション ／ ↑ か Shift＝ダッシュ ／ C＝攻撃</span>
   </div>
-  <div class="row" id="modes"><button class="btn sm" data-m="story">ストーリー</button><button class="btn sm" data-m="free">コースで遊ぶ</button><button class="btn sm" data-m="friend">友達と遊ぶ</button><button class="btn sm" id="pracbtn">練習モード</button></div>
+  <div class="row" id="modes"><button class="btn sm" data-m="story">ストーリー</button><button class="btn sm" data-m="free">コースで遊ぶ</button><button class="btn sm" data-m="friend">友達と遊ぶ</button><button class="btn sm" data-m="ta">タイムアタック</button><button class="btn sm" id="pracbtn">練習モード</button></div>
   <div id="p-story"><div class="row"><span class="st" id="aim" style="color:#ffd23a">めざせ世界一！</span><span class="st" id="money"></span><button id="garbtn" class="pill">ガレージ</button><button id="opbtn" class="pill">オープニング</button><button id="edbtn" class="pill" hidden>エンディング</button></div><div id="stages" class="grid"></div></div>
   <div id="p-free" hidden><div id="courses" class="grid"></div></div>
+  <div id="p-ta" hidden><div id="tacourses" class="grid"></div></div>
   <div id="p-friend" class="card" hidden>
     あなたの名前 <input id="pname" maxlength="8" placeholder="なまえ"><br>
     <b>交代で対戦</b>：1台を回して、同じコースのタイムで勝負<br>
