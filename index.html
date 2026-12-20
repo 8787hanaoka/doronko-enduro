@@ -103,6 +103,11 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
 #stk{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.8);border:3px solid var(--ink)}
 #stb b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 12px/1 var(--f);color:#fff;text-shadow:0 2px 0 var(--ink);opacity:.75}#stb b.u{top:-18px}#stb b.d{bottom:-18px}
 #stb.idle{opacity:.45}#stb.da{border-top-color:#ffd23a}#stb.da b.u{color:#ffd23a;opacity:1}#stb.ac{border-bottom-color:#7dff8a}#stb.ac b.d{color:#7dff8a;opacity:1}#stb.le{border-left-color:#fff}#stb.ri{border-right-color:#fff}
+#cine{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:12vh;background:#0b0d0b;transition:transform .8s}#cine::before{top:0;transform:translateY(-100%)}#cine::after{bottom:0;transform:translateY(100%)}#cine.in::before,#cine.in::after{transform:none}
+#cline{position:absolute;left:0;right:0;bottom:0;height:12vh;z-index:1;display:flex;align-items:center;justify-content:center;padding:0 12px;text-align:center;color:#fff;font-size:clamp(14px,3.3vw,24px);line-height:1.25;opacity:0;transition:opacity .5s}#cline.on{opacity:1}
+#cbig{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scale(.8);text-align:center;opacity:0;transition:opacity .9s,transform 1.6s cubic-bezier(.2,1.4,.4,1)}#cbig.on{opacity:1;transform:translateY(-50%) scale(1)}
+#cb1{font-size:clamp(28px,8.4vw,84px);white-space:nowrap;color:#ffd23a;line-height:1.1;letter-spacing:.02em}#cb2{font-size:clamp(18px,4.6vw,36px);color:#fff;margin-top:6px}#cb3{font-size:clamp(13px,3vw,20px);color:#fff;opacity:.9;margin-top:10px}
+#cskip{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(12vh + 8px);pointer-events:auto;opacity:.8;z-index:2}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -166,7 +171,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
     <span id="keys">キーボード：← → ／ スペース＝アクション ／ ↑ か Shift＝ダッシュ ／ C＝攻撃</span>
   </div>
   <div class="row" id="modes"><button class="btn sm" data-m="story">ストーリー</button><button class="btn sm" data-m="free">コースで遊ぶ</button><button class="btn sm" data-m="friend">友達と遊ぶ</button><button class="btn sm" id="pracbtn">練習モード</button></div>
-  <div id="p-story"><div class="row"><span class="st" id="aim" style="color:#ffd23a">めざせ世界一！</span><span class="st" id="money"></span><button id="garbtn" class="pill">ガレージ</button></div><div id="stages" class="grid"></div></div>
+  <div id="p-story"><div class="row"><span class="st" id="aim" style="color:#ffd23a">めざせ世界一！</span><span class="st" id="money"></span><button id="garbtn" class="pill">ガレージ</button><button id="opbtn" class="pill">オープニング</button><button id="edbtn" class="pill" hidden>エンディング</button></div><div id="stages" class="grid"></div></div>
   <div id="p-free" hidden><div id="courses" class="grid"></div></div>
   <div id="p-friend" class="card" hidden>
     あなたの名前 <input id="pname" maxlength="8" placeholder="なまえ"><br>
@@ -216,6 +221,11 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   </div>
   <button id="sok" class="btn sm">決定</button>
   <button id="sxfer" class="pill">前に遊んだデータを引き継ぐ</button>
+</div>
+<div id="cine" hidden>
+  <div id="cline" class="st"></div>
+  <div id="cbig"><div id="cb1" class="st"></div><div id="cb2" class="st"></div><div id="cb3" class="st"></div></div>
+  <button id="cskip" class="pill">スキップ ▶▶</button>
 </div>
 <div id="ctl" class="ov" hidden>
   <div class="card">
