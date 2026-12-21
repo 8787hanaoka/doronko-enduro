@@ -27,7 +27,8 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 #prog{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(34vw,300px);height:8px;border-radius:5px;background:rgba(58,42,26,.55);border:2px solid var(--ink)}
 #prog i{position:absolute;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--ink)}
 #prog i.me{width:18px;height:18px;top:-7px;margin-left:-9px;z-index:2}
-#slope{position:absolute;right:12px;top:48px;font-size:20px}
+#slope{position:absolute;right:56px;top:52px;font-size:20px}
+#retry{position:absolute;right:8px;top:50px;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font:900 20px var(--f);pointer-events:auto;cursor:pointer;padding:0}
 #banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);white-space:normal;width:max-content;max-width:92vw;text-align:center;line-height:1.2;font-size:clamp(17px,4.2vw,30px);padding:6px 18px;border-radius:30px;background:rgba(58,42,26,.82);border:3px solid #fff;opacity:0;transition:opacity .3s}
 #banner.on{opacity:1}
 #pop{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(30px,8vw,64px);opacity:0}
@@ -132,7 +133,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud" hidden>
+<div id="hud" hidden><button id="retry" aria-label="リトライ" title="リトライ">↻</button>
   <div id="haze"></div><div id="splats"></div>
   <div id="rank" class="st">4<small>位 / 4</small></div>
   <div id="stam"><b class="st">体力</b><i><u></u></i></div>
@@ -256,6 +257,6 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   </div>
   <button id="xclose" class="btn sm">もどる</button>
 </div>
-<script src="game.js?v=497229f08e"></script>
+<script src="game.js?v=e25b3e6ae2"></script>
 </body>
 </html>
