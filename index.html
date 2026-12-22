@@ -32,7 +32,7 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 #banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);white-space:normal;width:max-content;max-width:92vw;text-align:center;line-height:1.2;font-size:clamp(17px,4.2vw,30px);padding:6px 18px;border-radius:30px;background:rgba(58,42,26,.82);border:3px solid #fff;opacity:0;transition:opacity .3s}
 #banner.on{opacity:1}
 #pop{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(30px,8vw,64px);opacity:0}
-#pop.go{animation:pop .9s ease-out}
+#pop.go{animation:pop .9s ease-out}#pop.go.long{animation-duration:2.6s}
 #pop.nice{color:#7dff9a}#pop.bad{color:#ff9a7a}#pop.ok{color:#ffe36a}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
 #sub{position:absolute;left:50%;top:34%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(14px,3.4vw,22px);opacity:0;transition:opacity .25s}
@@ -260,6 +260,6 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   </div>
   <button id="xclose" class="btn sm">もどる</button>
 </div>
-<script src="game.js?v=68024adbb2"></script>
+<script src="game.js?v=ceb6e91422"></script>
 </body>
 </html>
