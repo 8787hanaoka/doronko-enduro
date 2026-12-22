@@ -70,7 +70,7 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 #rlist{min-width:min(86vw,380px)}
 #rlist div{display:flex;justify-content:space-between;gap:16px}
 #rlist .me{color:#d9560a}
-#score{min-width:min(86vw,380px)}#score div,#rkbody div{display:flex;justify-content:space-between;gap:16px}#score .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-size:1.25em;font-weight:900}#score .neg{color:#c0392b}#score .new{color:#d9560a;font-weight:900}#rkbody{min-width:min(86vw,420px);text-align:left}#rkbody b{display:block;margin-top:4px}#rkc,#sflag,#sname,#slang,#snum,#sctl,#shands,#sside{font:800 15px var(--f);padding:4px 8px;border:3px solid var(--ink);border-radius:10px;max-width:86vw}#ranking,#setup{background:rgba(20,30,20,.55);z-index:30}
+#score{min-width:min(86vw,380px)}#wrcard{min-width:min(86vw,420px);text-align:left}#wrbody b{display:block;margin-top:4px}#wrbody .new{color:#d9560a;font-weight:900}#score div,#rkbody div,#wrbody div{display:flex;justify-content:space-between;gap:16px}#score .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px;font-size:1.25em;font-weight:900}#score .neg{color:#c0392b}#score .new{color:#d9560a;font-weight:900}#rkbody{min-width:min(86vw,420px);text-align:left}#rkbody b{display:block;margin-top:4px}#rkc,#sflag,#sname,#slang,#snum,#sctl,#shands,#sside{font:800 15px var(--f);padding:4px 8px;border:3px solid var(--ink);border-radius:10px;max-width:86vw}#ranking,#setup{background:rgba(20,30,20,.55);z-index:30}
 :is(#courses,#tacourses),#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(94vw,640px)}
 @media (min-width:600px){:is(#courses,#tacourses),#stages{grid-template-columns:repeat(3,minmax(0,1fr));width:min(96vw,900px)}}
 #title,#result,#intro,#garage{touch-action:pan-y;justify-content:flex-start}.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
@@ -203,6 +203,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   <div id="rbig"></div>
   <div class="card" id="rlist"></div>
   <div class="card" id="score"></div>
+  <div class="card" id="wrres" hidden><button id="wrres1" class="pill">みんなのランキングに出す（名前と記録がみんなに見えます）</button><small id="wrmsg"></small></div>
   <div class="card" id="aru"></div>
   <div class="card" id="rextra" hidden></div>
   <div class="row"><button id="again" class="btn sm">もう一回</button><button id="next" class="btn sm">つぎのコース</button><button id="menu" class="btn sm">メニュー</button></div>
@@ -210,11 +211,13 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
 <div id="ranking" class="ov" hidden>
   <h2 class="st">ランキング</h2>
   <select id="rkc"></select>
+  <div class="card" id="wrcard" hidden><b>みんなのランキング</b><div id="wrbody"></div><button id="wrjoin" class="pill">自分の記録もみんなのランキングに出す</button><button id="wrleave" class="pill" hidden>自分の記録を消して、載せるのをやめる</button><br><small>名前、国の旗、ゼッケン、記録が、遊んでいる人みんなに見えます。</small></div>
   <div class="card" id="rkbody"></div>
   <button id="rkclose" class="btn sm">もどる</button>
 </div>
 <div id="setup" class="ov" hidden>
   <h2 class="st">ライダー登録</h2>
+  <small id="wrnote" class="card" hidden>名前、旗、ゼッケンと、タイムアタックの記録は、みんなのランキングに自動で載ります。本名は使わないでね。ランキングの画面でやめられます。</small>
   <div class="card">
     <span>名前</span> <input id="sname" maxlength="8" placeholder="なまえ"><br>
     <span>ゼッケン</span> <input id="snum" inputmode="numeric" maxlength="3" placeholder="1〜999"><br>
@@ -257,6 +260,6 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   </div>
   <button id="xclose" class="btn sm">もどる</button>
 </div>
-<script src="game.js?v=9703313a31"></script>
+<script src="game.js?v=68024adbb2"></script>
 </body>
 </html>
