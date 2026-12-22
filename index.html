@@ -95,7 +95,7 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 .tro{font-style:normal;display:inline-block;border:2px solid var(--ink);border-radius:10px;padding:0 7px;font-size:12px;color:var(--ink);background:#ffd23a}.tro.t2{background:#d8dde3}.tro.t3{background:#d9965a}.tro.t4{background:#9fe0a8}
 input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:10px;padding:3px 8px;margin:2px;user-select:text;-webkit-user-select:text;max-width:9em;background:#fff;color:var(--ink)}
 #tc{max-width:13em}hr{border:0;border-top:2px dashed var(--ink);margin:8px 0}#gmsg{color:#c0301a}
-#glabel,#tglabel{position:absolute;transform:translate(-50%,-100%);font-size:14px;white-space:nowrap}
+#glabel,#tglabel,#tglabel2{position:absolute;transform:translate(-50%,-100%);font-size:14px;white-space:nowrap}
 #adslot{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);pointer-events:auto}
 #code{user-select:all;-webkit-user-select:all;font-size:1.2em}
 @media (max-height:430px){.crs{padding:3px 10px;font-size:11px}.crs span{font-size:10.5px}.ov{gap:5px}.card{line-height:1.4;padding:6px 14px}#logo{font-size:clamp(22px,5vw,34px);line-height:1}#logo br{display:none}.btn{padding:8px 40px}#bl,#br{width:118px;height:118px;font-size:46px!important;bottom:max(8px,env(safe-area-inset-bottom))}#bu{width:min(46vw,420px);margin-left:calc(min(46vw,420px) / -2);height:80px;bottom:max(10px,env(safe-area-inset-bottom));font-size:19px!important;background:rgba(53,201,106,.42)!important}#bd,#bd2{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 126px);height:76px;width:min(25vw,220px);font-size:18px!important}#ba{width:96px;height:46px;top:48px;font-size:13px!important}#bh{width:96px;height:46px;top:98px;font-size:13px!important}#banner,#hud.prac #banner{top:28px;font-size:clamp(13px,2.5vw,18px);padding:2px 14px;border-width:2px;max-width:62vw}#pop,#hud.prac #pop{top:92px;font-size:clamp(22px,4.6vw,36px)}#sub,#hud.prac #sub{top:108px;font-size:14px}#hud.prac #pop{top:112px;font-size:clamp(20px,3.6vw,28px)}#hud.prac #sub{top:134px}#stam{width:min(24vw,170px)}}
@@ -148,6 +148,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   <div id="cnt" class="st" hidden></div>
   <div id="glabel" class="st" hidden></div>
   <div id="tglabel" class="st" hidden></div>
+  <div id="tglabel2" class="st" hidden></div>
   <div id="adslot"></div>
 </div>
 <button id="snd" aria-label="音">🔊</button>
@@ -177,7 +178,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   <div class="row" id="modes"><button class="btn sm" data-m="story">ストーリー</button><button class="btn sm" data-m="free">コースで遊ぶ</button><button class="btn sm" data-m="friend">友達と遊ぶ</button><button class="btn sm" data-m="ta">タイムアタック</button><button class="btn sm" id="pracbtn">練習モード</button></div>
   <div id="p-story"><div class="row"><span class="st" id="aim" style="color:#ffd23a">めざせ世界一！</span><span class="st" id="money"></span><button id="garbtn" class="pill">ガレージ</button><button id="opbtn" class="pill">オープニング</button><button id="edbtn" class="pill" hidden>エンディング</button></div><div id="stages" class="grid"></div></div>
   <div id="p-free" hidden><div id="courses" class="grid"></div></div>
-  <div id="p-ta" hidden><div id="tacourses" class="grid"></div></div>
+  <div id="p-ta" hidden><div class="row"><button id="tgbtn" class="pill" hidden></button></div><div id="tacourses" class="grid"></div></div>
   <div id="p-friend" class="card" hidden>
     あなたの名前 <input id="pname" maxlength="8" placeholder="なまえ"><br>
     <b>交代で対戦</b>：1台を回して、同じコースのタイムで勝負<br>
@@ -204,7 +205,8 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   <div id="rbig"></div>
   <div class="card" id="rlist"></div>
   <div class="card" id="score"></div>
-  <div class="card" id="wrres" hidden><button id="wrres1" class="pill">みんなのランキングに出す（名前と記録がみんなに見えます）</button><b id="wrghost"></b><br><small id="wrmsg"></small></div>
+  <div class="card" id="tgcard" hidden><b id="wrghost" style="display:block"></b><b id="wrghost2" style="display:block"></b><button id="tgbtn2" class="pill" hidden></button></div>
+  <div class="card" id="wrres" hidden><button id="wrres1" class="pill">みんなのランキングに出す（名前と記録がみんなに見えます）</button><small id="wrmsg"></small></div>
   <div class="card" id="aru"></div>
   <div class="card" id="rextra" hidden></div>
   <div class="row"><button id="again" class="btn sm">もう一回</button><button id="next" class="btn sm">つぎのコース</button><button id="menu" class="btn sm">メニュー</button></div>
@@ -261,6 +263,6 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
   </div>
   <button id="xclose" class="btn sm">もどる</button>
 </div>
-<script src="game.js?v=43def9dbdd"></script>
+<script src="game.js?v=f143d20ad0"></script>
 </body>
 </html>
