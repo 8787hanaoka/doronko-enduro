@@ -326,6 +326,7 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
     requestAnimationFrame(tick);
     // 親（オリジナル版の画面）への合図：ゲーム本体が動き出したら ready、ページを開き直す時は bye
     if (inFrame) { var rd = setInterval(function(){ var ld = document.getElementById('load'); if (window.__g && (!ld || ld.hidden || getComputedStyle(ld).display === 'none')) { clearInterval(rd); window.parent.postMessage({ dk: 'ready' }, '*');
+      /* あそびかたのパソコンの説明：キーとマウス */ var ky = document.getElementById('keys'); if (ky) ky.innerHTML = lang === 'ja' ? 'キーボード：← →（A、D）／ スペース＝アクション ／ ↑ か Shift＝ダッシュ ／ C＝攻撃 ／ V か H＝ヘルプ<br>マウス：左右に動かした所へ寄る ／ 左クリック＝アクション ／ 右クリックを押している間＝ダッシュ' : 'Keyboard: ← → (A, D) / Space = ACTION / ↑ or Shift = DASH / V or H = HELP<br>Mouse: move left/right to steer there / Left click = ACTION / Hold right click = DASH';
       /* リアル版で変えた操作と緑のラインを、オリジナル版の保存にもすぐ書く（親の pull(true) も同じことをする。ページがすぐ閉じられても残るように） */
       document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('#ctl [data-k], #linebtn')) return; setTimeout(function(){ try { var R = JSON.parse(localStorage.getItem('doronko-real2-save') || '{}'), S2 = JSON.parse(localStorage.getItem('doronko-kantan-save') || 'null'); if (!S2) return; ['ctl','hands','lefty'].forEach(function(k){ if (R[k] != null) S2[k] = R[k]; }); S2.line = R.line !== false; localStorage.setItem('doronko-kantan-save', JSON.stringify(S2)); } catch (e2) {} }, 0); });
       /* 音の入り切りは2つの版で共通（doronko-snd、'0' が切） */ var sb = document.getElementById('snd'); if (sb && !sb.__dk) { sb.__dk = 1; sb.addEventListener('click', function(){ setTimeout(function(){ try { localStorage.setItem('doronko-snd', sb.textContent.indexOf('\uD83D\uDD07') >= 0 ? '0' : '1'); } catch (e) {} }, 0); }); try { if (localStorage.getItem('doronko-snd') === '0' && sb.textContent.indexOf('\uD83D\uDD07') < 0) sb.click(); } catch (e) {} } } }, 150);
@@ -333,6 +334,46 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
   });
 })();
 </script>
-<script>(() => { let on = 0; const go = () => { if (on++) return; const s = document.createElement('script'); s.src = 'game.js'; document.body.append(s); }; requestAnimationFrame(() => setTimeout(go, 60)); setTimeout(go, 800); })();</script>
+<script>
+// パソコンのマウス操作（オリジナル版とリアル版で同じ物を使う。リアル版は make-real.py が橋わたしに入れる）。2026-12-26 本人「それやってみよう」
+// マウスを左右に動かすと、その場所へバイクが寄っていく。左クリック＝アクション、右クリックを押している間＝ダッシュ。
+// キーの操作はそのまま。左右のキーを押したら、次にマウスを動かすまでマウスでは曲がらない。指（タッチ）では何も変わらない。
+(function () {
+  if (window.__mouseCtl) return;
+  var M = (window.__mouseCtl = { on: false, x: 0, dn: {}, DEAD: 0.3, SOFT: 1.6 }), lastX = null, moved = 0;
+  var st = function () { var g = window.__g; return g && (g.state === 'race' || g.state === 'count') ? g : null; };
+  var ui = function (t) { return !!(t && t.closest && t.closest('button, a, input, select, textarea, #ctl, #csel, #qpick')); };
+  var key = function (type, k) { var e = new KeyboardEvent(type, { key: k, bubbles: true, cancelable: true }); e.__dkMouse = true; window.dispatchEvent(e); };
+  var off = function () { if (M.on) { M.on = false; var i = window.__input; if (i) i.ax = null; } moved = 0; };
+  var rel = function () { if (M.dn[0]) key('keyup', ' '); if (M.dn[2]) key('keyup', 'ArrowUp'); M.dn = {}; };
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return; if (lastX != null) moved += Math.abs(e.clientX - lastX); lastX = e.clientX; M.x = e.clientX;
+    if (!M.on && moved > 6 && st()) M.on = true; // 少し動かして初めて効く（さわっていないのに曲がらない）
+  }, true);
+  addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') { off(); return; } // 指でさわったら、マウスの舵は切る
+    if (!st() || ui(e.target) || (e.button !== 0 && e.button !== 2)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); // スティックの置き場所にしない
+    try { window.focus(); } catch (x) { /* なくてもよい */ } // リアル版（iframe）でも、押したあとキーが効くように
+    if (!M.dn[e.button]) { M.dn[e.button] = true; key('keydown', e.button === 0 ? ' ' : 'ArrowUp'); }
+  }, true);
+  var up = function (e) { if (e.pointerType !== 'mouse' || !M.dn[e.button]) return; M.dn[e.button] = false; key('keyup', e.button === 0 ? ' ' : 'ArrowUp'); };
+  addEventListener('pointerup', up, true); addEventListener('pointercancel', function (e) { if (e.pointerType === 'mouse') rel(); }, true);
+  addEventListener('contextmenu', function (e) { if (st() && !ui(e.target)) e.preventDefault(); }, true); // 走っている間は右クリックのメニューを出さない
+  addEventListener('keydown', function (e) { if (e.__dkMouse) return; if (/^(ArrowLeft|ArrowRight|a|A|d|D)$/.test(e.key)) off(); }, true); // キーを優先
+  addEventListener('blur', function () { rel(); off(); });
+  var tick = function () {
+    requestAnimationFrame(tick); var g = st(), i = window.__input; if (!i) return;
+    if (!g) { if (M.on || M.dn[0] || M.dn[2]) { rel(); off(); } return; }
+    if (!M.on) return;
+    var P = g.P || window.__P, W = window.__W, L = (W && W.LANE) || 8; if (!P) return;
+    // 画面のまん中がコースのまん中。コースの幅は、画面の幅と高さの小さい方に合わせる（横に広い画面でも、端まで持っていかなくてよい）
+    var half = Math.min(innerWidth, innerHeight * 1.1) * 0.42, tx = Math.max(-L, Math.min(L, ((M.x - innerWidth / 2) / half) * L)), d = tx - P.x, a = Math.abs(d);
+    i.ax = a < M.DEAD ? 0 : Math.sign(d) * Math.min(1, (a - M.DEAD) / M.SOFT); // 近づくほどゆっくり。遊び（DEAD）の中では曲がらない
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>(() => { let on = 0; const go = () => { if (on++) return; const s = document.createElement('script'); s.src = 'game.js?v=fc52caf269'; document.body.append(s); }; requestAnimationFrame(() => setTimeout(go, 60)); setTimeout(go, 800); })();</script>
 </body>
 </html>
