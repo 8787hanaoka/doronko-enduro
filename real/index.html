@@ -255,6 +255,7 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
 // オリジナル版のメニューから重ねて開くための橋わたし（どろんこエンデューロを作る スレッド、2026-12-26）。リアル版のゲーム本体（game.js）は変えていない。
 (function(){
   var inFrame = window.parent && window.parent !== window, S = null, lang = 'ja';
+  if (inFrame) window.parent.postMessage({ dk: 'hello' }, '*');
   try { S = JSON.parse(localStorage.getItem('doronko-kantan-save') || 'null'); } catch (e) {}
   try { if (S && S.name) { var R = JSON.parse(localStorage.getItem('doronko-real2-save') || '{}'); ['name','num','flag','lang','ctl','hands','lefty'].forEach(function(k){ if (S[k] != null) R[k] = S[k]; }); localStorage.setItem('doronko-real2-save', JSON.stringify(R)); } } catch (e) {}
   // 記録（ランキング、ベストタイム、得点）は2つの版で共通：オリジナル版の記録から良い方を取りこむ（同じ人は良い方だけ、上位5つ）
@@ -263,8 +264,12 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
     for (var k in S.rec) { var A = S.rec[k], B = R2.rec[k] = R2.rec[k] || { s: [], t: [] }; B.s = B.s || []; B.t = B.t || []; (A.s || []).forEach(function(e){ add(B.s, e, -1); }); (A.t || []).forEach(function(e){ add(B.t, e, 1); }); }
     localStorage.setItem('doronko-real2-save', JSON.stringify(R2)); } } catch (e) {}
   if (S && S.lang) lang = S.lang; else if (!/^ja/.test(navigator.language || 'ja')) lang = 'en';
-  var T = lang === 'ja' ? { o: 'オリジナル版', r: 'リアル版', q: '画質', a: '自動（おすすめ）', h: '最高', n: 'ふつう', note: 'リアル版は、今はここにあるコースだけです。ほかのコースとモードは準備中。', load: '読みこみます…' }
-    : { o: 'Original', r: 'Realistic', q: 'Quality', a: 'Auto (recommended)', h: 'Best', n: 'Normal', note: 'Realistic has only these courses for now. More courses and modes are coming.', load: 'Loading…' };
+  var T = lang === 'ja' ? { o: 'オリジナル版', r: 'リアル版', q: '画質', a: '自動（おすすめ）', h: '最高', n: 'ふつう', note: 'リアル版は、今はここにあるコースだけです。ほかのコースとモードは準備中。', load: '読みこみます…', race: 'レース', ta: 'タイムアタック', tan: 'タイムアタック：一人で走ってタイムをきそう。記録はオリジナル版と共通です。', rec: 'リアル版は性能の高いスマホ向けです。動きが重い時は、オリジナル版がおすすめです。', chg: '画質を切りかえています…',
+      slowM: 'このスマホでは重いようです。自動にもどしますか？', slowA: 'このスマホでは重いようです。オリジナル版にしますか？', toA: '自動にもどす', toO: 'オリジナル版にする', keep: 'このまま',
+      how: '<br><b>リアル版について</b>：性能の高いスマホ向けです。動きが重い時は、オリジナル版がおすすめです<br>・<b>画質 自動（おすすめ）</b>：スマホの性能に合わせて、走りながら画質を自動で調整します。大きく変える時は、メニューにもどった時に切りかえます<br>・<b>画質 最高</b>：いちばんきれい。性能の高いスマホやパソコン向け。スマホによってはカクつき、操作の反応も遅くなります。その時は自動かふつうにしてください<br>・<b>画質 ふつう</b>：きれいさと軽さのバランス型<br>・<b>レース中の「画質」のメモリ</b>：今の画質。多いほどきれい<br>・<b>レース中の「コマ」のメモリ</b>：なめらかさ（1秒間に絵が何枚変わるか）。1つが約6枚、10個で約60枚。少ない時は画質を下げると軽くなります' }
+    : { o: 'Original', r: 'Realistic', q: 'Quality', a: 'Auto (recommended)', h: 'Best', n: 'Normal', note: 'Realistic has only these courses for now. More courses and modes are coming.', load: 'Loading…', race: 'Race', ta: 'Time Attack', tan: 'Time Attack: ride alone against the clock. Records are shared with Original.', rec: 'Realistic is for high-performance phones. If it feels heavy, try Original.', chg: 'Switching quality…',
+      slowM: 'This phone seems to be struggling. Go back to Auto?', slowA: 'This phone seems to be struggling. Switch to Original?', toA: 'Back to Auto', toO: 'Switch to Original', keep: 'Keep this',
+      how: '<br><b>About Realistic</b>: made for high-performance phones. If it feels heavy, try Original<br>・<b>Quality: Auto (recommended)</b>: adjusts quality to your phone while you ride. Bigger changes happen when you return to the menu<br>・<b>Quality: Best</b>: the prettiest. For high-performance phones and PCs. On some phones it stutters and the controls respond late. If so, use Auto or Normal<br>・<b>Quality: Normal</b>: a balance of looks and speed<br>・<b>"画質" meter in a race</b>: current quality. More bars = prettier<br>・<b>"コマ" meter in a race</b>: smoothness (frames per second). One bar is about 6, ten bars about 60. If it is low, lower the quality' };
   document.addEventListener('DOMContentLoaded', function(){
     var logo = document.getElementById('logo'), trial = document.getElementById('trial'); if (!logo) return;
     var m = 'auto'; try { var x = localStorage.getItem('doronko-real2-mode'); if (x === '1' || x === '2') m = x; } catch (e) {}
@@ -272,15 +277,56 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
     w.innerHTML = '<div id="verrow" class="seg"><button data-v="orig">' + T.o + '</button><button data-v="real" class="on">' + T.r + '</button></div>' +
       '<div id="qrow"><span class="st">' + T.q + '</span><div class="seg sm">' + [['auto', T.a], ['2', T.h], ['1', T.n]].map(function(q){ return '<button data-q="' + q[0] + '"' + (q[0] === m ? ' class="on"' : '') + '>' + q[1] + '</button>'; }).join('') + '</div></div>';
     logo.after(w);
+    var rc = document.createElement('div'); rc.id = 'vrec'; rc.className = 'st'; rc.style.cssText = 'font-size:11.5px;opacity:.9;max-width:92vw;text-align:center'; rc.textContent = T.rec; w.append(rc);
+    var howc = document.getElementById('how'); if (howc) { var hx = document.createElement('span'); hx.id = 'howreal'; hx.innerHTML = T.how; howc.append(hx); }
     if (trial) { var n = document.createElement('div'); n.id = 'vnote'; n.className = 'st'; n.textContent = T.note; trial.after(n); }
+    // タイムアタック：ゲーム本体に入っている仕組み（#tacourses のボタン）をそのまま使う。選んだ遊び方は覚えておく
+    var ta = false; try { ta = localStorage.getItem('doronko-real2-ta') === '1'; } catch (e) {}
+    var go = document.getElementById('trialgo');
+    if (trial && go) {
+      var mr = document.createElement('div'); mr.id = 'tarow'; mr.className = 'seg sm'; mr.style.margin = '0 0 8px';
+      mr.innerHTML = '<button data-t="0">' + T.race + '</button><button data-t="1">' + T.ta + '</button>';
+      var tn = document.createElement('div'); tn.id = 'tanote'; tn.className = 'st'; tn.style.cssText = 'font-size:12.5px;margin:0 0 6px'; tn.textContent = T.tan;
+      var wrap = document.createElement('div'); wrap.append(mr, tn); go.before(wrap);
+      var drawTa = function(){ mr.children[0].classList.toggle('on', !ta); mr.children[1].classList.toggle('on', ta); tn.hidden = !ta; };
+      mr.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; ta = b.dataset.t === '1'; try { localStorage.setItem('doronko-real2-ta', ta ? '1' : '0'); } catch (e2) {} drawTa(); });
+      drawTa();
+      document.addEventListener('click', function(e){ if (!ta || !e.target.closest || !e.target.closest('#trialgo')) return;
+        var on = document.querySelector('#trialsel button.on'), b = on && document.querySelector('#tacourses .crs[data-i="' + on.dataset.c + '"]');
+        if (!b) return; e.stopImmediatePropagation(); e.preventDefault(); b.click(); }, true);
+    }
     var hb = document.getElementById('handbtn'), how = document.getElementById('howbtn'); if (hb && how) how.before(hb);
     w.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.v === 'orig') { try { localStorage.setItem('doronko-ver', 'orig'); } catch (e2) {} if (inFrame) window.parent.postMessage({ dk: 'orig' }, '*'); else location.href = '../'; }
-      else if (b.dataset.q && b.dataset.q !== m) { try { localStorage.setItem('doronko-real2-mode', b.dataset.q); if (b.dataset.q === 'auto') { window.name = ''; localStorage.removeItem('doronko-real2-auto3'); } } catch (e2) {} b.textContent = T.load; setTimeout(function(){ location.reload(); }, 120); } });
-    if (inFrame) window.parent.postMessage({ dk: 'ready' }, '*');
+      else if (b.dataset.q && b.dataset.q !== m) setQ(b.dataset.q); });
+    // 画質の切りかえ：ゲーム本体の画質えらびのボタンを代わりに押す（本体が、読みこみ直しなしで切りかえる）
+    var drawQ = function(){ [].forEach.call(w.querySelectorAll('[data-q]'), function(x){ x.classList.toggle('on', x.dataset.q === m); }); };
+    function setQ(q){ var qb = document.getElementById('qbtn'); if (!qb || !window.__g) return false; var old = document.getElementById('qpick'); if (old) old.remove(); qb.click();
+      var pk = document.getElementById('qpick'), t = pk && pk.querySelector('button[data-v="' + (q === 'auto' ? 3 : q) + '"]'); if (!t) { if (pk) pk.remove(); return false; }
+      pk.style.visibility = 'hidden'; t.click(); m = q; drawQ(); tell('bye'); var n = 0, iv = setInterval(function(){ if (!document.getElementById('qpick') || ++n > 100) { clearInterval(iv); var p2 = document.getElementById('qpick'); if (p2) p2.style.visibility = ''; tell('ready'); } }, 100); return true; }
+    function tell(k){ if (inFrame) window.parent.postMessage({ dk: k, why: 'q' }, '*'); }
+    // 重い時の案内：レース中にコマがとても少ない状態が続いたら聞く。勝手には変えない。「このまま」を選んだ画質では、もう出さない
+    var slow = 0, fc = 0, ft = performance.now(), asked = false;
+    var no = function(k){ try { return localStorage.getItem('doronko-real2-noask-' + k) === '1'; } catch (e) { return false; } };
+    var ask = function(){ asked = true; var auto = m === 'auto', d = document.createElement('div'); d.id = 'slowask';
+      d.style.cssText = 'position:fixed;inset:0;z-index:80;display:grid;place-content:center;gap:14px;padding:20px;text-align:center;background:rgba(20,16,10,.72);pointer-events:auto';
+      d.innerHTML = '<div class="st" style="font-size:20px;max-width:88vw">' + (auto ? T.slowA : T.slowM) + '</div><button class="btn" data-a="go" style="font-size:24px;padding:22px 30px">' + (auto ? T.toO : T.toA) + '</button><button class="btn sm" data-a="keep" style="font-size:20px;padding:18px 30px;background:#8a7a66">' + T.keep + '</button>';
+      d.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; d.remove();
+        if (b.dataset.a === 'keep') { try { localStorage.setItem('doronko-real2-noask-' + m, '1'); } catch (e2) {} return; }
+        if (auto) { try { localStorage.setItem('doronko-ver', 'orig'); } catch (e2) {} if (inFrame) window.parent.postMessage({ dk: 'orig' }, '*'); else location.href = '../'; return; }
+        try { if (window.__lv && window.__LV) window.__lv(window.__LV.length - 1); } catch (e2) {} // その場で軽くする
+        var back = function(){ if (window.__g && window.__g.state === 'title') { asked = false; setQ('auto'); } else setTimeout(back, 500); }; back(); }); // 画質そのものは、レースの後に切りかえる
+      document.body.append(d); };
+    var tick = function(now){ requestAnimationFrame(tick); fc++; if (now - ft < 1000) return; var fps = fc * 1000 / (now - ft); fc = 0; ft = now;
+      var g = window.__g, race = g && g.state === 'race' && !document.hidden && (!navigator.webdriver || window.__slowTest);
+      if (!race || asked || no(m)) { slow = 0; return; } slow = fps < 14 ? slow + 1 : 0; if (slow >= 5) { slow = 0; ask(); } };
+    requestAnimationFrame(tick);
+    // 親（オリジナル版の画面）への合図：ゲーム本体が動き出したら ready、ページを開き直す時は bye
+    if (inFrame) { var rd = setInterval(function(){ var ld = document.getElementById('load'); if (window.__g && (!ld || ld.hidden || getComputedStyle(ld).display === 'none')) { clearInterval(rd); window.parent.postMessage({ dk: 'ready' }, '*'); } }, 150);
+      window.addEventListener('pagehide', function(){ window.parent.postMessage({ dk: 'bye' }, '*'); }); }
   });
 })();
 </script>
-<script src="game.js"></script>
+<script>(() => { let on = 0; const go = () => { if (on++) return; const s = document.createElement('script'); s.src = 'game.js'; document.body.append(s); }; requestAnimationFrame(() => setTimeout(go, 60)); setTimeout(go, 800); })();</script>
 </body>
 </html>
