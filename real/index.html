@@ -14,7 +14,7 @@ html,body{height:100%;overflow:hidden;background:#bfe3f5;color:#fff;font-family:
 [hidden]{display:none!important}
 .st{text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 0 var(--ink)}
 #hud{position:fixed;inset:0;pointer-events:none}
-#trialsel{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 auto 8px;max-width:min(94vw,470px)}#trialsel button{font:inherit;font-size:16px;line-height:1.2;color:#3a2a1a;background:rgba(255,250,240,.82);border:3px solid #3a2a1a;border-radius:14px;padding:5px 8px;min-width:138px;min-height:46px;pointer-events:auto}#trialsel small{display:block;font-size:11px;white-space:nowrap}#trialsel button.on{background:#ffd35a}#cload{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,14,8,.55)}#cload div{background:#fffaf0;border:4px solid #3a2a1a;border-radius:16px;padding:14px 20px;font-size:17px;color:#3a2a1a}
+#trialsel{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 auto 8px;max-width:min(94vw,470px)}#trialsel button{font:inherit;font-size:19px;line-height:1.3;color:#3a2a1a;background:rgba(255,250,240,.9);border:3px solid #3a2a1a;border-radius:14px;padding:6px 18px;min-width:min(80vw,300px);pointer-events:auto;cursor:pointer}#trialsel b{display:block}#trialsel small{display:block;font-size:12px}#csel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(20,14,8,.6);pointer-events:auto}#csel>div{box-sizing:border-box;width:min(94vw,480px);max-height:92dvh;background:#fffaf0;border:4px solid #3a2a1a;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;color:#3a2a1a}#csel h3{margin:0;text-align:center;font-size:20px}#csel p{margin:0;text-align:center;font-size:13px}#csel .lst{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:8px}#csel .lst>*{flex:none;width:auto;margin:0}#csel .crs.on{outline:4px solid #ff9a1f;outline-offset:-4px}#csel .crs.lock{opacity:1;background:#e9e4da;border-color:#a89c8c;box-shadow:none}#csel .crs.lock *{color:#6b6055!important}#csel .cl{font:inherit;font-weight:700;border:3px solid #3a2a1a;border-radius:12px;background:#e8dcc6;color:#3a2a1a;padding:8px;cursor:pointer}#cload{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,14,8,.55)}#cload div{background:#fffaf0;border:4px solid #3a2a1a;border-radius:16px;padding:14px 20px;font-size:17px;color:#3a2a1a}
 #qpick{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(20,14,8,.6);pointer-events:auto}#qpick>div{width:min(88vw,340px);max-height:94vh;overflow:auto;background:#fffaf0;border:4px solid #3a2a1a;border-radius:18px;padding:12px;display:grid;gap:8px;text-align:center}#qpick h3{margin:0;font-size:18px;color:#3a2a1a}#qpick button{font:inherit;border:3px solid #3a2a1a;border-radius:12px;background:#fff;color:#3a2a1a;padding:8px;display:grid;gap:2px;cursor:pointer}#qpick b{font-size:18px}#qpick small{font-size:13px;line-height:1.4}#qpick b i{font-style:normal;font-size:12px;background:#3a2a1a;color:#fff;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:2px}#qpick .on{background:#ffd45a}#qpick .cl{background:#e8dcc6;font-weight:700}
 #meter{position:absolute;right:8px;bottom:8px;display:grid;gap:3px;font:700 9px/1 sans-serif;color:#fff;background:rgba(30,24,18,.55);padding:3px 4px;border-radius:7px}#meter div{display:flex;align-items:center;gap:1px}#meter b{width:18px;margin-right:1px;text-align:left}#meter i{width:3px;height:9px;border-radius:1px;background:rgba(255,255,255,.25)}#meter i.on{background:#7be38a}#meter .bad i.on{background:#ffb84a}
 #rank{position:absolute;left:12px;top:8px;font-size:34px;line-height:1}#rank small{font-size:15px}
@@ -116,7 +116,7 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
 #cbig{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scale(.8);text-align:center;opacity:0;transition:opacity .9s,transform 1.6s cubic-bezier(.2,1.4,.4,1)}#cbig.on{opacity:1;transform:translateY(-50%) scale(1)}
 #cb1{font-size:clamp(28px,8.4vw,84px);white-space:nowrap;color:#ffd23a;line-height:1.1;letter-spacing:.02em}#cb2{font-size:clamp(18px,4.6vw,36px);color:#fff;margin-top:6px}#cb3{font-size:clamp(13px,3vw,20px);color:#fff;opacity:.9;margin-top:10px}
 #cskip{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(12vh + 8px);pointer-events:auto;opacity:.8;z-index:2}
-#modes,#p-story,#p-free,#p-ta,#p-friend,#atkbtn,#rankbtn,#setbtn,#langbtn,#xferbtn,#next,#c1btn,#c2btn,#c3btn,#c4btn,#wrres,#tgcard{display:none!important}#trial{text-align:center}#trial .btn{font-size:26px;padding:16px 44px}
+#modes,#p-story,#p-free,#p-ta,#p-friend,#atkbtn,#rankbtn,#setbtn,#langbtn,#xferbtn,#c1btn,#c2btn,#c3btn,#c4btn,#wrres,#tgcard{display:none!important}#trial{text-align:center}#trial .btn{font-size:26px;padding:16px 44px}
 </style>
 </head>
 <body>
@@ -148,7 +148,7 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
 </div>
 <div id="title" class="ov">
   <div id="logo" class="st">どろんこ<br><span>エンデューロ</span></div>
-  <div id="trial"><div id="trialsel"><button data-c="0">眉山<small>はじめての森</small></button><button data-c="3">梶ヶ森<small>せせらぎ林道</small></button><button data-c="29">美馬<small>てっぺんモーターパーク</small></button><button data-c="31">四国ベルググ<small>石切り山</small></button><button data-c="32">エルツベルググ<small>鉄の山</small></button></div><button id="trialgo" class="btn">スタート</button></div>
+  <div id="trial"><div id="trialsel"></div><button id="trialgo" class="btn">スタート</button></div>
   <div class="row"><button id="howbtn">？ あそびかた</button><button id="atkbtn" class="pill">攻撃：あり</button><button id="linebtn" class="pill">緑のライン：あり</button><button id="tipbtn" class="pill">説明の文字：出す</button><button id="handbtn" class="pill">操作</button><button id="rankbtn" class="pill">ランキング</button><button id="setbtn" class="pill">名前とゼッケン</button><button id="langbtn" class="pill">🌐 LANGUAGE</button><button id="xferbtn" class="pill">データ引き継ぎ</button></div>
   <div class="card" id="how" hidden>
     バイクは<b>自動で進む</b>。山の中を、木をよけて走れ！<br>
@@ -257,7 +257,7 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
   var inFrame = window.parent && window.parent !== window, S = null, lang = 'ja';
   if (inFrame) window.parent.postMessage({ dk: 'hello' }, '*');
   try { S = JSON.parse(localStorage.getItem('doronko-kantan-save') || 'null'); } catch (e) {}
-  try { if (S && S.name) { var R = JSON.parse(localStorage.getItem('doronko-real2-save') || '{}'); ['name','num','flag','lang','ctl','hands','lefty'].forEach(function(k){ if (S[k] != null) R[k] = S[k]; }); localStorage.setItem('doronko-real2-save', JSON.stringify(R)); } } catch (e) {}
+  try { if (S && S.name) { var R = JSON.parse(localStorage.getItem('doronko-real2-save') || '{}'); ['name','num','flag','lang','ctl','hands','lefty'].forEach(function(k){ if (S[k] != null) R[k] = S[k]; }); R.line = S.line !== false; localStorage.setItem('doronko-real2-save', JSON.stringify(R)); } } catch (e) {}
   // 記録（ランキング、ベストタイム、得点）は2つの版で共通：オリジナル版の記録から良い方を取りこむ（同じ人は良い方だけ、上位5つ）
   try { if (S && S.rec) { var R2 = JSON.parse(localStorage.getItem('doronko-real2-save') || '{}'); R2.rec = R2.rec || {};
     var add = function(list, e, dir){ for (var i = 0; i < list.length; i++) if (list[i].n === e.n && list[i].f === e.f) { if ((e.v - list[i].v) * dir >= 0) return; list.splice(i, 1); break; } list.push(e); list.sort(function(a, b){ return (a.v - b.v) * dir; }); if (list.length > 5) list.length = 5; };
@@ -292,7 +292,10 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
       mr.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; ta = b.dataset.t === '1'; try { localStorage.setItem('doronko-real2-ta', ta ? '1' : '0'); } catch (e2) {} drawTa(); });
       drawTa();
       document.addEventListener('click', function(e){ if (!ta || !e.target.closest || !e.target.closest('#trialgo')) return;
-        var on = document.querySelector('#trialsel button.on'), b = on && document.querySelector('#tacourses .crs[data-i="' + on.dataset.c + '"]');
+        // 選んでいるコース：新しいビルドは localStorage の doronko-real2-course（鍵のかかったコースなら最初のコース）、古いビルドは #trialsel の .on
+        var on = document.querySelector('#trialsel button.on'), c = on ? on.dataset.c : null;
+        if (c == null) { var R = window.__real, n = null; try { n = localStorage.getItem('doronko-real2-course'); } catch (e2) {} c = n != null && (!R || R.open(+n)) ? +n : R ? R.order[0] : 0; }
+        var b = document.querySelector('#tacourses .crs[data-i="' + c + '"]');
         if (!b) return; e.stopImmediatePropagation(); e.preventDefault(); b.click(); }, true);
     }
     var hb = document.getElementById('handbtn'), how = document.getElementById('howbtn'); if (hb && how) how.before(hb);
@@ -322,7 +325,10 @@ input,select{font:800 14px var(--f);border:2.5px solid var(--ink);border-radius:
       if (!race || asked || no(m)) { slow = 0; return; } slow = fps < 14 ? slow + 1 : 0; if (slow >= 5) { slow = 0; ask(); } };
     requestAnimationFrame(tick);
     // 親（オリジナル版の画面）への合図：ゲーム本体が動き出したら ready、ページを開き直す時は bye
-    if (inFrame) { var rd = setInterval(function(){ var ld = document.getElementById('load'); if (window.__g && (!ld || ld.hidden || getComputedStyle(ld).display === 'none')) { clearInterval(rd); window.parent.postMessage({ dk: 'ready' }, '*'); } }, 150);
+    if (inFrame) { var rd = setInterval(function(){ var ld = document.getElementById('load'); if (window.__g && (!ld || ld.hidden || getComputedStyle(ld).display === 'none')) { clearInterval(rd); window.parent.postMessage({ dk: 'ready' }, '*');
+      /* リアル版で変えた操作と緑のラインを、オリジナル版の保存にもすぐ書く（親の pull(true) も同じことをする。ページがすぐ閉じられても残るように） */
+      document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('#ctl [data-k], #linebtn')) return; setTimeout(function(){ try { var R = JSON.parse(localStorage.getItem('doronko-real2-save') || '{}'), S2 = JSON.parse(localStorage.getItem('doronko-kantan-save') || 'null'); if (!S2) return; ['ctl','hands','lefty'].forEach(function(k){ if (R[k] != null) S2[k] = R[k]; }); S2.line = R.line !== false; localStorage.setItem('doronko-kantan-save', JSON.stringify(S2)); } catch (e2) {} }, 0); });
+      /* 音の入り切りは2つの版で共通（doronko-snd、'0' が切） */ var sb = document.getElementById('snd'); if (sb && !sb.__dk) { sb.__dk = 1; sb.addEventListener('click', function(){ setTimeout(function(){ try { localStorage.setItem('doronko-snd', sb.textContent.indexOf('\uD83D\uDD07') >= 0 ? '0' : '1'); } catch (e) {} }, 0); }); try { if (localStorage.getItem('doronko-snd') === '0' && sb.textContent.indexOf('\uD83D\uDD07') < 0) sb.click(); } catch (e) {} } } }, 150);
       window.addEventListener('pagehide', function(){ window.parent.postMessage({ dk: 'bye' }, '*'); }); }
   });
 })();
