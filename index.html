@@ -178,7 +178,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
     ・<b>攻撃あり</b>：赤い輪のアイテム（泥だんご、ルースト、イノシシ笛）をひろって、<b>攻撃ボタン</b>（右上、キーボードは C）で使う。うしろからの泥だんごは横によける<br>
     ・<b>ハードとスーパーハード</b>：激坂は途中で力つきる。ボタン連打で押して登れ。登った先の観客の前でウィリーすると得点。<b>ヘルプ</b>ボタン（攻撃ボタンの下）を押すと観客が押してくれる。ハードは1つ、スーパーハードは2つ持ってスタート<br>
     ・<b>止まったとき</b>（泥、亀の子、壁、バテた）：ボタン連打<br>
-    <span id="keys">キーボード：← →（A、D）／ スペース＝アクション ／ ↑ か Shift＝ダッシュ ／ C＝攻撃 ／ V か H＝ヘルプ<br>マウス：左右に動かした所へ寄る ／ 左クリック＝アクション ／ 右クリックを押している間＝ダッシュ</span>
+    <span id="keys">キーボード：← →（A、D）／ スペース＝アクション ／ ↑ か Shift＝ダッシュ ／ C＝攻撃 ／ V か H＝ヘルプ<br>マウス：左右に動かしている間だけ曲がる（止めるとまっすぐ）／ 左クリック＝アクション ／ 右クリックを押している間＝ダッシュ ／ Esc＝矢印を出す</span>
   </div>
   <div class="row" id="modes"><button class="btn sm" data-m="story">ストーリー</button><button class="btn sm" data-m="free">コースで遊ぶ</button><button class="btn sm" data-m="friend">友達と遊ぶ</button><button class="btn sm" data-m="ta">タイムアタック</button><button class="btn sm" id="pracbtn">練習モード</button></div>
   <div id="p-story"><div class="row"><span class="st" id="aim" style="color:#ffd23a">めざせ世界一！</span><span class="st" id="money"></span><button id="garbtn" class="pill">ガレージ</button><button id="opbtn" class="pill">オープニング</button><button id="edbtn" class="pill" hidden>エンディング</button></div><div id="stages" class="grid"></div></div>
@@ -270,6 +270,6 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});})();
 </div>
 <div id="realload" hidden><span>読みこみ中…</span><i></i></div>
 <div id="opv" hidden><video id="opvid" playsinline preload="auto"></video><button id="opsnd" class="pill" hidden>🔊 音を出す</button><button id="opgo" class="btn" hidden>▶ オープニングを見る</button><button id="opno" class="pill" hidden>スキップ</button><div id="opwait" class="st">オープニングを読みこみ中…</div><div id="opskip" class="st">タップでスキップ</div></div>
-<script src="game.js?v=46c779345c"></script>
+<script src="game.js?v=c7ec2ec634"></script>
 </body>
 </html>
