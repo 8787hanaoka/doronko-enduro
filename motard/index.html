@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>モタードレース お試し</title>
-<meta name="claude:search" content="スマホで遊ぶ3Dのバイクレースゲームのお試し版。舗装のサーキットと土の道、ジャンプ台を走るモタード（スーパーモト）レースで、6台で3周を競う。左右、ダッシュ、アクションのボタンで操作し、後ろから追うカメラとコースの小さい地図が出る。">
+<meta name="claude:search" content="スマホで遊ぶ3Dのバイクレースゲームのお試し版。舗装のサーキットと土の道、ジャンプ台を走るモタード（スーパーモト）レースで、10台で3周を競う。スティックと DASH、ACTION のボタンで操作し、後ろから追うカメラとコースの小さい地図が出る。">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#a9d4f2;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;color:#fff;touch-action:none}
@@ -30,54 +30,74 @@ body.land #map{width:84px;height:136px;top:70px}
 @keyframes pop{0%{opacity:0;transform:scale(1.7)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
 .btn{position:fixed;font:inherit;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.75);background:rgba(20,30,50,.42);border-radius:18px;display:flex;align-items:center;justify-content:center;touch-action:none}
 .btn.on{background:rgba(255,255,255,.4)}
-#bl,#br{bottom:max(14px,env(safe-area-inset-bottom));width:23vw;max-width:150px;height:104px;font-size:34px}
-#bl{left:10px}#br{right:10px}
-#bd,#bd2{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 114px);width:23vw;max-width:150px;height:70px;font-size:17px;background:rgba(255,90,31,.55)}
-#bd2{left:10px}#bd{right:10px}
-#bu{bottom:max(14px,env(safe-area-inset-bottom));left:calc(23vw + 20px);right:calc(23vw + 20px);height:104px;font-size:19px;background:rgba(30,150,90,.5)}
-@media (min-width:660px){#bu{left:170px;right:170px}}
-body.land #bl,body.land #br{height:92px}body.land #bu{height:70px}body.land #bd,body.land #bd2{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 100px);height:60px}
-.mini{position:fixed;top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:20px}
-#retry{left:50%;margin-left:-44px}#snd{left:50%;margin-left:4px}
+.mini{position:fixed;top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:20px;z-index:3}
+.mini{width:36px;height:36px;font-size:17px}#menu{left:50%;margin-left:-104px}#retry{left:50%;margin-left:-64px}#snd{left:50%;margin-left:-24px}#back{left:50%;margin-left:16px;font-size:12px;font-weight:800;width:52px}
+#cm{position:fixed;inset:0;background:#000;z-index:9;display:flex;align-items:center;justify-content:center}#cm[hidden]{display:none}#cmv{width:100%;height:100%;object-fit:contain}
+#cmskip,#cmlink{position:absolute;font:inherit;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.8);border-radius:12px;padding:9px 16px;text-decoration:none;font-size:14px}
+#cmskip{right:12px;top:max(12px,env(safe-area-inset-top));background:rgba(0,0,0,.55)}#cmlink{left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));background:#ff5a1f;white-space:nowrap}
+#title h1{font-size:clamp(22px,7.2vw,46px)}body.land #title h1{font-size:clamp(20px,4vw,40px)}
+#back.hot{background:#ffb020;color:#1a1a1a;animation:bl 1s infinite}@keyframes bl{50%{opacity:.6}}
 table{border-collapse:collapse;font-size:20px;font-weight:700}td{padding:5px 14px;text-align:left}td+td{text-align:right;color:#ffe45c}
 #rbest{color:#7dff8a;font-weight:800;min-height:1.3em}
-@media (max-height:480px){h1{font-size:30px}.sub{font-size:12px;line-height:1.5}.panel{gap:6px;padding:8px}.big{font-size:18px;padding:9px 36px}.note{font-size:9px}#bl,#br{height:84px!important}#bu{height:60px!important;opacity:.85}#bd,#bd2{height:52px!important;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 92px)!important}table{font-size:16px}td{padding:2px 12px}}
-#bl,#br,#bd,#bd2,#bu{display:none!important}
-#pad{position:fixed;inset:0;touch-action:none}
-.mini{z-index:3}
+#pad{position:fixed;left:0;top:0;bottom:0;width:58%;touch-action:none}
 #stk{position:fixed;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(20,30,50,.3);pointer-events:none;z-index:2}
 #stk.on{background:rgba(20,30,50,.42)}
 #knob{position:absolute;left:50%;top:50%;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 3px 8px rgba(0,0,0,.4);transform:translate(-50%,-50%)}
-#stk i{position:absolute;font-style:normal;font-size:12px;font-weight:800;text-shadow:0 1px 3px #000;white-space:nowrap}
-#stk .u{left:50%;top:-20px;transform:translateX(-50%);color:#ffb38f}#stk .d{left:50%;bottom:-20px;transform:translateX(-50%);color:#9dffb5}#stk .l{left:-18px;top:50%;transform:translateY(-50%);font-size:16px}#stk .r{right:-18px;top:50%;transform:translateY(-50%);font-size:16px}
-@media (max-height:480px){#stk{width:124px;height:124px}#knob{width:56px;height:56px}}
+#stk i{position:absolute;font-style:normal;font-size:16px;font-weight:800;text-shadow:0 1px 3px #000;top:50%;transform:translateY(-50%)}#stk .l{left:-18px}#stk .r{right:-18px}
+#bdash,#bact{right:max(12px,env(safe-area-inset-right));width:36vw;max-width:190px;font-size:22px;letter-spacing:.06em;z-index:2;border-radius:20px}
+#bact{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);height:92px;background:rgba(30,160,95,.6)}
+#bdash{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 108px);height:82px;background:rgba(255,100,31,.66)}
+.seg{display:flex;gap:0;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.8)}
+.seg button{font:inherit;font-weight:800;font-size:15px;color:#fff;background:rgba(20,30,50,.5);border:0;padding:9px 16px}.seg button.on{background:#ff5a1f}
+.cols{display:flex;flex-direction:column;gap:6px;align-items:center}
+.prow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;text-shadow:0 1px 3px #000}.prow span{width:5em;text-align:right}
+.pal{display:flex;gap:5px}.pal button{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.55);padding:0}.pal button.on{border:3px solid #fff;box-shadow:0 0 0 2px #ff5a1f;transform:scale(1.12)}
+#title{justify-content:space-between;background:linear-gradient(rgba(10,20,40,.55),rgba(10,20,40,0) 30%,rgba(10,20,40,0) 52%,rgba(10,20,40,.72) 70%);padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+#title .tt,#title .bb{display:flex;flex-direction:column;align-items:center;gap:8px}
+body.land #title{align-items:flex-start;justify-content:center;gap:6px;background:linear-gradient(90deg,rgba(10,20,40,.72),rgba(10,20,40,.5) 46%,rgba(10,20,40,0) 60%)}
+body.land #title .tt,body.land #title .bb{width:54%}
+.sbtn{font:inherit;font-weight:800;font-size:15px;color:#fff;background:rgba(20,30,50,.6);border:2px solid rgba(255,255,255,.7);border-radius:12px;padding:8px 18px}
+@media (max-height:480px){h1{font-size:26px}.sub{font-size:11px;line-height:1.45}.panel{gap:6px;padding:8px}.big{font-size:18px;padding:8px 36px}.note{font-size:9px}table{font-size:16px}td{padding:2px 12px}#stk{width:124px;height:124px}#knob{width:56px;height:56px}#bact{height:70px}#bdash{height:62px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 82px)}.pal button{width:21px;height:21px}.seg button{padding:6px 14px;font-size:13px}#title .tt,#title .bb{gap:5px}}
+@media (max-width:380px){.pal button{width:21px;height:21px}.pal{gap:4px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud" hidden>
-  <div id="top"><div class="l"><div id="lap">LAP 1/3</div><div id="rk">1 / 6 位</div><div id="surf"></div></div><div class="r"><div id="tm">0:00.00</div><div id="spd"><span id="sp">0</span> km/h</div><div id="stw"><div id="stb"></div></div></div></div>
+  <div id="top"><div class="l"><div id="lap">LAP 1/3</div><div id="rk">1 / 10 位</div><div id="surf"></div></div><div class="r"><div id="tm">0:00.00</div><div id="spd"><span id="sp">0</span> km/h</div><div id="stw"><div id="stb"></div></div></div></div>
   <canvas id="map" width="184" height="300"></canvas>
-  <button class="mini" id="retry" aria-label="やりなおす">↻</button><button class="mini" id="snd" aria-label="音">🔊</button>
   <div id="msg"></div>
-  <div id="pad"></div><div id="stk"><i class="u">ダッシュ</i><i class="d">アクション</i><i class="l">◀</i><i class="r">▶</i><div id="knob"></div></div>
-  <button class="btn" id="bl">◀</button><button class="btn" id="br">▶</button>
-  <button class="btn" id="bd2">ダッシュ</button><button class="btn" id="bd">ダッシュ</button><button class="btn" id="bu">アクション</button>
+  <div id="pad"></div><div id="stk"><i class="l">◀</i><i class="r">▶</i><div id="knob"></div></div>
+  <button class="btn" id="bdash">DASH</button><button class="btn" id="bact">ACTION</button>
+  <button class="mini" id="menu" aria-label="メニューにもどる">☰</button><button class="mini" id="retry" aria-label="やりなおす">↻</button><button class="mini" id="snd" aria-label="音">🔊</button><button class="mini" id="back" aria-label="コースにもどる">もどる</button>
 </div>
 <div class="panel" id="title">
-  <h1><small>モタードレース お試し</small>阿讃サーキット</h1>
-  <div class="sub">徳島の阿讃サーキットを、空からの写真をなぞって同じ形にしたコース。1周 約1,050m を3周。<br>ホームストレートの先は第1コーナーに入らず、外側の土の道へ。ジャンプ台が4つ。</div>
-  <div class="sub">スティックで操作（画面のどこにふれても、そこがスティック）<br>左右＝ハンドル　上＝ダッシュ（体力を使う）　下か、ちょん押し＝アクション<br>カーブで内側のななめ上＝ドリフト　ジャンプ台の手前でアクション＝ナイス</div>
-  <button class="big" id="go">スタート</button>
-  <div id="tbest" class="sub"></div>
-  <div class="note">空中写真と標高：国土地理院（シームレス空中写真、基盤地図情報）をもとに作成。ジャンプ台の場所と建物の形はおおよそです。</div>
+  <div class="tt">
+    <h1><small>モタードレース お試し</small>阿波踊りうどんサーキット</h1>
+    <div class="sub">舗装と土の道、ジャンプ台4つ。1周 約1,050m を10台で3周。<br>コースの外の草地や林も自由に走れます。</div>
+  </div>
+  <div class="bb">
+    <div class="seg" id="dir"><button data-d="f" class="on">正まわり</button><button data-d="r">逆まわり</button></div>
+    <div class="cols">
+      <div class="prow"><span>ウェア</span><div class="pal" data-k="w"></div></div>
+      <div class="prow"><span>ヘルメット</span><div class="pal" data-k="h"></div></div>
+      <div class="prow"><span>バイク</span><div class="pal" data-k="b"></div></div>
+    </div>
+    <button class="big" id="go">スタート</button>
+    <div id="tbest" class="sub"></div>
+    <div class="sub">左のスティック＝ハンドル　右の DASH＝ダッシュ　ACTION＝ウィリー、ジャンプ台の手前でナイス<br>カーブで DASH＋内側＝ドリフト</div>
+    <div class="note">空中写真と標高：国土地理院（シームレス空中写真、基盤地図情報）をもとに作成。名前、置き物、ジャンプ台の場所、建物の形はこのゲームの作りものです。</div>
+  </div>
 </div>
 <div class="panel" id="result" hidden>
   <h1 style="font-size:40px">ゴール！</h1>
-  <table><tr><td>順位</td><td id="rpl"></td></tr><tr><td>タイム（3周）</td><td id="rtm"></td></tr><tr><td>いちばん速い1周</td><td id="rbl"></td></tr><tr><td>ナイスジャンプ</td><td id="rni"></td></tr></table>
+  <table><tr><td>向き</td><td id="rdir"></td></tr><tr><td>順位</td><td id="rpl"></td></tr><tr><td>タイム（3周）</td><td id="rtm"></td></tr><tr><td>いちばん速い1周</td><td id="rbl"></td></tr><tr><td>ナイスジャンプ</td><td id="rni"></td></tr></table>
   <div id="rbest"></div>
-  <button class="big" id="again">もう一度</button>
+  <button class="big" id="again">もう一度</button><button class="sbtn" id="tomenu">メニューにもどる</button>
 </div>
-<script src="game.js"></script>
+<div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button><a id="cmlink" href="https://8787hanaoka.github.io/doronko-enduro/" target="_blank" rel="noopener">どろんこエンデューロを遊ぶ</a></div>
+<!-- レースのあとに流すCM。動画の場所を並べる（例：["cm/a.mp4","cm/b.mp4"]）。空なら流さない -->
+<script>window.MOTARD_CM = ["cm/jissha.mp4", "cm/original-drift.mp4", "cm/real1-drift.mp4", "cm/real2-kirikae.mp4"];</script>
+<script src="game.js?v=af9e8972"></script>
 </body>
 </html>
