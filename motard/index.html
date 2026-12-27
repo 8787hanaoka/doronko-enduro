@@ -70,6 +70,12 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 #msg.small{font-size:clamp(17px,5vw,32px)}
 #df{font-size:20px;font-weight:900;color:#7fd6ff;margin-top:4px;min-height:24px;text-shadow:0 2px 0 #000}#dft{font-size:15px;font-weight:800;color:#d6f1ff;text-shadow:0 1px 0 #000}
 #fx{position:fixed;transform:translate(-50%,-50%);font-size:clamp(13px,3.7vw,23px);font-weight:900;font-style:italic;color:#ffd0a0;text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.6);pointer-events:none;opacity:0;white-space:nowrap;z-index:3}#fx.pop{animation:fxpop .8s ease-out}@keyframes fxpop{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.15)}25%{opacity:1;transform:translate(-50%,-75%) rotate(var(--r,0deg)) scale(1)}70%{opacity:1;transform:translate(-50%,-110%) rotate(var(--r,0deg)) scale(1)}100%{opacity:0;transform:translate(-50%,-150%) rotate(var(--r,0deg)) scale(1)}}
+#netp{background:rgba(10,20,40,.9);z-index:6;gap:10px}#netp input{font:inherit;font-size:18px;padding:8px 10px;border-radius:10px;border:0;width:9.5em;text-align:center}.nrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;color:#fff;font-weight:700}#nbody{text-align:left;line-height:1.7;font-size:15px;min-width:260px}#nbody .dim,#rnet .dim{opacity:.75;font-size:.9em}#ngo:disabled{opacity:.5}
+#rnet{color:#fff;font-size:15px;line-height:1.6;min-width:270px;text-align:left;background:rgba(0,0,0,.35);border-radius:12px;padding:8px 12px}#rnet div{display:flex;justify-content:space-between;gap:14px}#rnet .me{color:#ffe45c;font-weight:800}
+.nettag{position:fixed;transform:translate(-50%,-100%);font:bold 13px sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:9px;pointer-events:none;z-index:2;white-space:nowrap}
+#cmend{position:absolute;inset:0;background:rgba(8,14,28,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;font-weight:700;line-height:1.5}#cmend[hidden]{display:none}#cmend img{width:96px;height:96px;border-radius:22px}#cmend b{font-size:24px}#cmend span{font-size:15px}
+#cmig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4);color:#fff;text-decoration:none;font-size:19px;font-weight:800;padding:13px 26px;border-radius:14px;border:2px solid rgba(255,255,255,.85)}#cmclose{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.6);border-radius:12px;padding:9px 22px;font-size:15px}
+.iglink{color:#ffd9e6;font-size:13px;font-weight:700;text-decoration:underline;margin-top:2px}
 </style>
 </head>
 <body>
@@ -94,7 +100,7 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
       <div class="prow"><span>ヘルメット</span><div class="pal" data-k="h"></div></div>
       <div class="prow"><span>バイク</span><div class="pal" data-k="b"></div></div>
     </div>
-    <button class="big" id="go">スタート</button>
+    <button class="big" id="go">スタート</button><button class="sbtn" id="nopen" hidden>友達と対戦（4人まで）</button>
     <div id="tbest" class="sub"></div>
     <div class="sub">スティック（どろんこと同じ）：左右＝ハンドル　上＝ダッシュ　下かちょん押し＝アクション（まっすぐで続けるとウィリー）<br>ななめ上＝ドリフト　右の BRAKE＝フロントブレーキ（後ろのタイヤが浮く）</div>
     <div class="note">空中写真と標高：国土地理院（シームレス空中写真、基盤地図情報）をもとに作成。名前、置き物、ジャンプ台の場所、建物の形はこのゲームの作りものです。</div>
@@ -103,12 +109,21 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 <div class="panel" id="result" hidden>
   <h1 style="font-size:40px">ゴール！</h1>
   <table><tr><td>向き</td><td id="rdir"></td></tr><tr><td>順位</td><td id="rpl"></td></tr><tr><td>タイム（3周）</td><td id="rtm"></td></tr><tr><td>いちばん速い1周</td><td id="rbl"></td></tr><tr><td>ナイスジャンプ</td><td id="rni"></td></tr><tr><td>ドリフトの合計点</td><td id="rdf"></td></tr><tr><td>ウィリー 最長</td><td id="rwh"></td></tr></table>
-  <div id="rbest"></div>
-  <button class="big" id="again">もう一度</button><button class="sbtn" id="tomenu">メニューにもどる</button>
+  <div id="rnet" hidden></div><div id="rbest"></div>
+  <button class="big" id="again">もう一度</button><button class="sbtn" id="tomenu">メニューにもどる</button><a class="iglink" href="https://www.instagram.com/doronko_enduro/" target="_blank" rel="noopener">どろんこエンデューロのインスタグラム</a>
 </div>
-<div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button></div>
+<div class="panel" id="netp" hidden>
+  <h1 style="font-size:28px">友達と対戦</h1>
+  <div id="nform"><div class="sub">はなれた友達と同時に走れます（4人まで、登録なし）。<br>1人が「部屋を作る」、ほかの人は同じ合言葉で「部屋に入る」。</div>
+    <div class="nrow">名前 <input id="nname" maxlength="8" placeholder="ななし"></div>
+    <div class="nrow">合言葉 <input id="ncode" maxlength="12" placeholder="例：うどん77"></div>
+    <div class="nrow"><button class="sbtn" id="nmake">部屋を作る</button><button class="sbtn" id="njoin">部屋に入る</button></div><div id="nmsg" class="sub"></div></div>
+  <div id="nlobby" hidden><div id="nbody" class="sub"></div><div class="nrow"><button class="big" id="ngo">出走</button><button class="sbtn" id="nleave">部屋を出る</button></div></div>
+  <button class="sbtn" id="nclose">とじる</button>
+</div>
+<div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button><div id="cmend" hidden><img src="icon.jpg" alt=""><b>どろんこエンデューロ</b><span>Google Play で近日配信予定！<br>最新情報はインスタグラムで</span><a id="cmig" href="https://www.instagram.com/doronko_enduro/" target="_blank" rel="noopener">インスタグラムを見る</a><button id="cmclose">とじる</button></div></div>
 <!-- レースのあとに流すCM。動画の場所を並べる（例：["cm/a.mp4","cm/b.mp4"]）。空なら流さない -->
 <script>window.MOTARD_OPEN = false; /* true にすると、コースの外も自由に走れる */ window.MOTARD_CM = ["cm/jissha.mp4","cm/original-drift.mp4","cm/real2-kirikae.mp4","cm/real1-drift.mp4"];</script>
-<script src="game.js?v=90219b1e"></script>
+<script src="game.js?v=2a59d3e7"></script>
 </body>
 </html>
