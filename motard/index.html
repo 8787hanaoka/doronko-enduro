@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>モタードレース お試し</title>
+<title>どろんこエンデューロ 番外編 モタードで遊んでみよう！</title>
 <meta name="claude:search" content="スマホで遊ぶ3Dのバイクレースゲームのお試し版。舗装のサーキットと土の道、ジャンプ台を走るモタード（スーパーモト）レースで、10台で3周を競う。スティックと DASH、ACTION のボタンで操作し、後ろから追うカメラとコースの小さい地図が出る。">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -59,6 +59,14 @@ body.land #title .tt,body.land #title .bb{width:54%}
 .sbtn{font:inherit;font-weight:800;font-size:15px;color:#fff;background:rgba(20,30,50,.6);border:2px solid rgba(255,255,255,.7);border-radius:12px;padding:8px 18px}
 @media (max-height:480px){h1{font-size:26px}.sub{font-size:11px;line-height:1.45}.panel{gap:6px;padding:8px}.big{font-size:18px;padding:8px 36px}.note{font-size:9px}table{font-size:16px}td{padding:2px 12px}#stk{width:124px;height:124px}#knob{width:56px;height:56px}#bact{height:70px}#bdash{height:62px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 82px)}.pal button{width:21px;height:21px}.seg button{padding:6px 14px;font-size:13px}#title .tt,#title .bb{gap:5px}}
 @media (max-width:380px){.pal button{width:21px;height:21px}.pal{gap:4px}}
+body.closed #back,body.closed .openonly{display:none}
+#bangai{font-size:clamp(17px,5.4vw,30px);font-weight:900;color:#1a1a1a;background:#ffe45c;padding:4px 16px;border-radius:10px;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+#title h1{font-size:clamp(28px,9.4vw,60px);line-height:1.15}#title h1 small{margin-top:4px;font-size:.4em}
+body.land #title h1{font-size:clamp(24px,5vw,46px)}body.land #bangai{font-size:clamp(14px,2.6vw,24px)}
+#bg{display:flex;align-items:center;justify-content:center;gap:10px}#dkicon{width:clamp(64px,19vw,100px);height:auto;border-radius:18%;box-shadow:0 3px 8px rgba(0,0,0,.5);border:2px solid #fff}#bangai{line-height:1.2;text-align:center}#bangai b{font-size:1.25em}
+body.land #dkicon{width:clamp(48px,9vw,76px)}body.land #title{justify-content:flex-start;overflow:auto}
+#wh{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(20px,6vw,34px);font-weight:900;color:#ffb13d;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.6);pointer-events:none}
+body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1vw,38px)}body.land #bangai br{display:none}body.land #bangai b{font-size:1em;margin-left:.4em}body.land #dkicon{width:clamp(40px,6.5vw,60px)}
 </style>
 </head>
 <body>
@@ -66,15 +74,15 @@ body.land #title .tt,body.land #title .bb{width:54%}
 <div id="hud" hidden>
   <div id="top"><div class="l"><div id="lap">LAP 1/3</div><div id="rk">1 / 10 位</div><div id="surf"></div></div><div class="r"><div id="tm">0:00.00</div><div id="spd"><span id="sp">0</span> km/h</div><div id="stw"><div id="stb"></div></div></div></div>
   <canvas id="map" width="184" height="300"></canvas>
-  <div id="msg"></div>
+  <div id="msg"></div><div id="wh"></div>
   <div id="pad"></div><div id="stk"><i class="u">DASH</i><i class="d">ACTION</i><i class="l">◀</i><i class="r">▶</i><div id="knob"></div></div>
   <button class="btn" id="bdash">DASH</button><button class="btn" id="bact">ACTION</button>
   <button class="mini" id="menu" aria-label="メニューにもどる">☰</button><button class="mini" id="retry" aria-label="やりなおす">↻</button><button class="mini" id="snd" aria-label="音">🔊</button><button class="mini" id="back" aria-label="コースにもどる">もどる</button>
 </div>
 <div class="panel" id="title">
   <div class="tt">
-    <h1><small>モタードレース お試し</small>阿波踊りうどんサーキット</h1>
-    <div class="sub">舗装と土の道、ジャンプ台4つ。1周 約1,050m を10台で3周。<br>コースの外の草地や林も自由に走れます。</div>
+    <div id="bg"><img id="dkicon" src="icon.jpg" alt="どろんこエンデューロ"><div id="bangai">どろんこエンデューロ<br><b>番外編</b></div></div><h1>モタードで<br>遊んでみよう！<small>阿波踊りうどんサーキット</small></h1>
+    <div class="sub">舗装と土の道、ジャンプ台4つ。1周 約1,050m を10台で3周。<span class="openonly"><br>コースの外の草地や林も自由に走れます。</span></div>
   </div>
   <div class="bb">
     <div class="seg" id="dir"><button data-d="f" class="on">正まわり</button><button data-d="r">逆まわり</button></div>
@@ -85,19 +93,19 @@ body.land #title .tt,body.land #title .bb{width:54%}
     </div>
     <button class="big" id="go">スタート</button>
     <div id="tbest" class="sub"></div>
-    <div class="sub">スティック（どろんこと同じ）：左右＝ハンドル　上＝ダッシュ　下かちょん押し＝アクション<br>カーブで内側のななめ上＝ドリフト　右の DASH、ACTION ボタンでも同じ</div>
+    <div class="sub">スティック（どろんこと同じ）：左右＝ハンドル　上＝ダッシュ　下かちょん押し＝アクション（まっすぐで続けるとウィリー）<br>カーブで内側のななめ上＝ドリフト　右の DASH、ACTION ボタンでも同じ</div>
     <div class="note">空中写真と標高：国土地理院（シームレス空中写真、基盤地図情報）をもとに作成。名前、置き物、ジャンプ台の場所、建物の形はこのゲームの作りものです。</div>
   </div>
 </div>
 <div class="panel" id="result" hidden>
   <h1 style="font-size:40px">ゴール！</h1>
-  <table><tr><td>向き</td><td id="rdir"></td></tr><tr><td>順位</td><td id="rpl"></td></tr><tr><td>タイム（3周）</td><td id="rtm"></td></tr><tr><td>いちばん速い1周</td><td id="rbl"></td></tr><tr><td>ナイスジャンプ</td><td id="rni"></td></tr></table>
+  <table><tr><td>向き</td><td id="rdir"></td></tr><tr><td>順位</td><td id="rpl"></td></tr><tr><td>タイム（3周）</td><td id="rtm"></td></tr><tr><td>いちばん速い1周</td><td id="rbl"></td></tr><tr><td>ナイスジャンプ</td><td id="rni"></td></tr><tr><td>ウィリー 最長</td><td id="rwh"></td></tr></table>
   <div id="rbest"></div>
   <button class="big" id="again">もう一度</button><button class="sbtn" id="tomenu">メニューにもどる</button>
 </div>
 <div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button></div>
 <!-- レースのあとに流すCM。動画の場所を並べる（例：["cm/a.mp4","cm/b.mp4"]）。空なら流さない -->
-<script>window.MOTARD_CM = ["cm/jissha.mp4", "cm/original-drift.mp4", "cm/real1-drift.mp4", "cm/real2-kirikae.mp4"];</script>
-<script src="game.js?v=4444fed0"></script>
+<script>window.MOTARD_OPEN = false; /* true にすると、コースの外も自由に走れる */ window.MOTARD_CM = ["cm/jissha.mp4", "cm/original-drift.mp4", "cm/real1-drift.mp4", "cm/real2-kirikae.mp4"];</script>
+<script src="game.js?v=2c54e59a"></script>
 </body>
 </html>
