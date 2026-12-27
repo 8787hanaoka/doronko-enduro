@@ -76,6 +76,8 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 #cmend{position:absolute;inset:0;background:rgba(8,14,28,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;font-weight:700;line-height:1.5}#cmend[hidden]{display:none}#cmend img{width:96px;height:96px;border-radius:22px}#cmend b{font-size:24px}#cmend span{font-size:15px}
 #cmig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4);color:#fff;text-decoration:none;font-size:19px;font-weight:800;padding:13px 26px;border-radius:14px;border:2px solid rgba(255,255,255,.85)}#cmclose{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.6);border-radius:12px;padding:9px 22px;font-size:15px}
 .iglink{color:#ffd9e6;font-size:13px;font-weight:700;text-decoration:underline;margin-top:2px}
+#result.net tr:nth-child(1),#result.net tr:nth-child(4),#result.net tr:nth-child(5),#result.net tr:nth-child(7),#result.net #rbest{display:none}#result.net h1{font-size:26px!important;margin:0}
+@media (max-height:480px){#rnet{font-size:13px;line-height:1.4;padding:5px 10px}#result.net .iglink{display:none}}
 </style>
 </head>
 <body>
@@ -100,7 +102,7 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
       <div class="prow"><span>ヘルメット</span><div class="pal" data-k="h"></div></div>
       <div class="prow"><span>バイク</span><div class="pal" data-k="b"></div></div>
     </div>
-    <button class="big" id="go">スタート</button><button class="sbtn" id="nopen" hidden>友達と対戦（4人まで）</button>
+    <button class="big" id="go">スタート</button><button class="sbtn" id="nopen">友達と対戦（4人まで）</button>
     <div id="tbest" class="sub"></div>
     <div class="sub">スティック（どろんこと同じ）：左右＝ハンドル　上＝ダッシュ　下かちょん押し＝アクション（まっすぐで続けるとウィリー）<br>ななめ上＝ドリフト　右の BRAKE＝フロントブレーキ（後ろのタイヤが浮く）</div>
     <div class="note">空中写真と標高：国土地理院（シームレス空中写真、基盤地図情報）をもとに作成。名前、置き物、ジャンプ台の場所、建物の形はこのゲームの作りものです。</div>
@@ -124,6 +126,6 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 <div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button><div id="cmend" hidden><img src="icon.jpg" alt=""><b>どろんこエンデューロ</b><span>Google Play で近日配信予定！<br>最新情報はインスタグラムで</span><a id="cmig" href="https://www.instagram.com/doronko_enduro/" target="_blank" rel="noopener">インスタグラムを見る</a><button id="cmclose">とじる</button></div></div>
 <!-- レースのあとに流すCM。動画の場所を並べる（例：["cm/a.mp4","cm/b.mp4"]）。空なら流さない -->
 <script>window.MOTARD_OPEN = false; /* true にすると、コースの外も自由に走れる */ window.MOTARD_CM = ["cm/jissha.mp4","cm/original-drift.mp4","cm/real2-kirikae.mp4","cm/real1-drift.mp4"];</script>
-<script src="game.js?v=2a59d3e7"></script>
+<script src="game.js?v=1b12a407"></script>
 </body>
 </html>
