@@ -68,15 +68,15 @@ body.land #dkicon{width:clamp(48px,9vw,76px)}body.land #title{justify-content:fl
 #wh{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(20px,6vw,34px);font-weight:900;color:#ffb13d;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.6);pointer-events:none}
 body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1vw,38px)}body.land #bangai br{display:none}body.land #bangai b{font-size:1em;margin-left:.4em}body.land #dkicon{width:clamp(40px,6.5vw,60px)}
 #msg.small{font-size:clamp(17px,5vw,32px)}
-#df{position:absolute;left:0;right:0;top:42%;text-align:center;font-size:clamp(16px,4.6vw,26px);font-weight:900;color:#7fd6ff;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.6);pointer-events:none}
+#df{font-size:13px;font-weight:800;color:#7fd6ff;margin-top:3px;min-height:16px;text-shadow:0 1px 0 #000}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud" hidden>
-  <div id="top"><div class="l"><div id="lap">LAP 1/3</div><div id="rk">1 / 10 位</div><div id="surf"></div></div><div class="r"><div id="tm">0:00.00</div><div id="spd"><span id="sp">0</span> km/h</div><div id="stw"><div id="stb"></div></div></div></div>
+  <div id="top"><div class="l"><div id="lap">LAP 1/3</div><div id="rk">1 / 10 位</div><div id="surf"></div></div><div class="r"><div id="tm">0:00.00</div><div id="spd"><span id="sp">0</span> km/h</div><div id="stw"><div id="stb"></div></div><div id="df"></div></div></div>
   <canvas id="map" width="184" height="300"></canvas>
-  <div id="msg"></div><div id="wh"></div><div id="df"></div>
+  <div id="msg"></div><div id="wh"></div>
   <div id="pad"></div><div id="stk"><i class="u">DASH</i><i class="d">ACTION</i><i class="l">◀</i><i class="r">▶</i><div id="knob"></div></div>
   <button class="btn" id="bdash">BRAKE</button><button class="btn" id="bact">ACTION</button>
   <button class="mini" id="menu" aria-label="メニューにもどる">☰</button><button class="mini" id="retry" aria-label="やりなおす">↻</button><button class="mini" id="snd" aria-label="音">🔊</button><button class="mini" id="back" aria-label="コースにもどる">もどる</button>
@@ -108,6 +108,6 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 <div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button></div>
 <!-- レースのあとに流すCM。動画の場所を並べる（例：["cm/a.mp4","cm/b.mp4"]）。空なら流さない -->
 <script>window.MOTARD_OPEN = false; /* true にすると、コースの外も自由に走れる */ window.MOTARD_CM = ["cm/jissha.mp4", "cm/original-drift.mp4", "cm/real1-drift.mp4", "cm/real2-kirikae.mp4"];</script>
-<script src="game.js?v=92dc2cfb"></script>
+<script src="game.js?v=6d616257"></script>
 </body>
 </html>
