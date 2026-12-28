@@ -44,6 +44,17 @@ table{border-collapse:collapse;font-size:20px;font-weight:700}td{padding:5px 14p
 #stk.on{background:rgba(20,30,50,.42)}
 #knob{position:absolute;left:50%;top:50%;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 3px 8px rgba(0,0,0,.4);transform:translate(-50%,-50%)}
 #stk i{position:absolute;font-style:normal;font-size:16px;font-weight:800;text-shadow:0 1px 3px #000;top:50%;transform:translateY(-50%)}#stk .l{left:-18px}#stk .r{right:-18px}#stk .u,#stk .d{left:50%;top:auto;transform:translateX(-50%);font-size:11px}#stk .u{top:-16px;color:#ffb38f}#stk .d{bottom:-16px;color:#9dffb5}
+#ctlbox{display:flex;flex-direction:column;align-items:center;gap:6px}body.land #ctlbox{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:41%;background:rgba(10,20,40,.72);border-radius:14px;padding:8px 10px}body.land #ctlbox .sub{font-size:10.5px;line-height:1.4}
+.crow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;color:#fff;font-weight:700;font-size:13px}.crow .seg button{font-size:13px;padding:7px 10px}#ctlmsg{color:#ffd27a;min-height:0}#ctlmsg:empty{display:none}
+#bl,#br,#bdsh{display:none;z-index:2;border-radius:20px;left:max(12px,env(safe-area-inset-left));font-size:22px;letter-spacing:.06em}
+#bl,#br{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);height:92px;width:17.5vw;max-width:92px;font-size:30px;background:rgba(20,30,50,.55)}
+#br{left:calc(max(12px,env(safe-area-inset-left)) + min(17.5vw,92px) + 6px)}
+#bdsh{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 108px);height:82px;width:calc(min(35vw,184px) + 6px);background:rgba(255,90,31,.62)}
+body.ctl-b #bl,body.ctl-b #br,body.ctl-b #bdsh,body.ctl-g #bdsh{display:flex}body.ctl-b #pad,body.ctl-b #stk,body.ctl-g #pad,body.ctl-g #stk{display:none}
+body.ctl-g #bdsh{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);height:120px}
+body.lefty #pad{left:auto;right:0}body.lefty #bdash,body.lefty #bact{right:auto;left:max(12px,env(safe-area-inset-left))}
+body.lefty #bl{left:auto;right:calc(max(12px,env(safe-area-inset-right)) + min(17.5vw,92px) + 6px)}body.lefty #br,body.lefty #bdsh{left:auto;right:max(12px,env(safe-area-inset-right))}
+@media (max-height:480px){#bl,#br{height:70px}#bdsh{height:62px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 82px)}body.ctl-g #bdsh{height:96px}}
 #bdash,#bact{right:max(12px,env(safe-area-inset-right));width:36vw;max-width:190px;font-size:22px;letter-spacing:.06em;z-index:2;border-radius:20px}
 #bact{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);height:92px;background:rgba(30,160,95,.6)}
 #bdash{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 108px);height:82px;background:rgba(40,120,230,.66)}
@@ -86,7 +97,7 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
   <div id="top"><div class="l"><div id="lap">LAP 1/3</div><div id="rk">1 / 10 位</div><div id="surf"></div></div><div class="r"><div id="tm">0:00.00</div><div id="spd"><span id="sp">0</span> km/h</div><div id="stw"><div id="stb"></div></div><div id="df"></div><div id="dft"></div><div id="wh"></div><div id="wht"></div></div></div>
   <canvas id="map" width="184" height="300"></canvas>
   <div id="msg"></div><div id="fx"></div>
-  <div id="pad"></div><div id="stk"><i class="u">DASH</i><i class="d">ACTION</i><i class="l">◀</i><i class="r">▶</i><div id="knob"></div></div>
+  <button class="btn" id="bl" aria-label="左">◀</button><button class="btn" id="br" aria-label="右">▶</button><button class="btn" id="bdsh">DASH</button><div id="pad"></div><div id="stk"><i class="u">DASH</i><i class="d">ACTION</i><i class="l">◀</i><i class="r">▶</i><div id="knob"></div></div>
   <button class="btn" id="bdash">BRAKE</button><button class="btn" id="bact">ACTION</button>
   <button class="mini" id="menu" aria-label="メニューにもどる">☰</button><button class="mini" id="retry" aria-label="やりなおす">↻</button><button class="mini" id="snd" aria-label="音">🔊</button><button class="mini" id="back" aria-label="コースにもどる">もどる</button>
 </div>
@@ -104,7 +115,9 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
     </div>
     <button class="big" id="go">スタート</button><button class="sbtn" id="nopen">友達と対戦（4人まで）</button>
     <div id="tbest" class="sub"></div>
-    <div class="sub">スティック（どろんこと同じ）：左右＝ハンドル　上＝ダッシュ　下かちょん押し＝アクション（まっすぐで続けるとウィリー）<br>ななめ上＝ドリフト　右の BRAKE＝フロントブレーキ（後ろのタイヤが浮く）</div>
+    <div id="ctlbox"><div class="crow"><span>操作</span><div class="seg" id="ctl"><button data-c="s">スティック</button><button data-c="b">矢印ボタン</button><button data-c="g">傾ける</button></div><div class="seg" id="hand"><button data-h="r">右きき</button><button data-h="l">左きき</button></div></div>
+    <div id="ctlmsg" class="sub"></div>
+    <div class="sub" id="ctlhelp"></div></div>
     <div class="note">空中写真と標高：国土地理院（シームレス空中写真、基盤地図情報）をもとに作成。名前、置き物、ジャンプ台の場所、建物の形はこのゲームの作りものです。</div>
   </div>
 </div>
@@ -126,6 +139,6 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 <div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button><div id="cmend" hidden><img src="icon.jpg" alt=""><b>どろんこエンデューロ</b><span>Google Play で近日配信予定！<br>最新情報はインスタグラムで</span><a id="cmig" href="https://www.instagram.com/doronko_enduro/" target="_blank" rel="noopener">インスタグラムを見る</a><button id="cmclose">とじる</button></div></div>
 <!-- レースのあとに流すCM。動画の場所を並べる（例：["cm/a.mp4","cm/b.mp4"]）。空なら流さない -->
 <script>window.MOTARD_OPEN = false; window.MOTARD_HIKI = true; /* true にすると、S字でカメラを引く */ /* true にすると、コースの外も自由に走れる */ window.MOTARD_CM = ["cm/jissha.mp4","cm/original-drift.mp4","cm/real2-kirikae.mp4","cm/real1-drift.mp4"];</script>
-<script src="game.js?v=03fdcc32"></script>
+<script src="game.js?v=8a077a28"></script>
 </body>
 </html>
