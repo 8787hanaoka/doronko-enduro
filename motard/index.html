@@ -67,6 +67,17 @@ body.lefty #bl{left:auto;right:calc(max(12px,env(safe-area-inset-right)) + min(1
 #title .tt,#title .bb{display:flex;flex-direction:column;align-items:center;gap:8px}
 body.land #title{align-items:flex-start;justify-content:center;gap:6px;background:linear-gradient(90deg,rgba(10,20,40,.72),rgba(10,20,40,.5) 46%,rgba(10,20,40,0) 60%)}
 body.land #title .tt,body.land #title .bb{width:54%}
+.brow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+body.land #title .brow{position:fixed;top:10px;right:calc(12px + env(safe-area-inset-right));flex-direction:column;align-items:stretch;gap:6px}
+body.land .brow .sbtn{font-size:13px;padding:6px 12px}
+#rktab button{font-size:13px;padding:7px 9px;white-space:nowrap}
+#rankp{background:linear-gradient(rgba(10,20,40,.95),rgba(10,20,40,.97));z-index:30;gap:8px;overflow:auto;justify-content:flex-start}
+#rklist{width:min(420px,94vw);background:rgba(0,0,0,.28);border-radius:12px;padding:6px 10px;min-height:120px}
+.rkrow{display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;font-size:15px;font-weight:700;padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
+.rkrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}.rkrow.me{color:#ffe45c}.rkrow:last-child{border-bottom:0}
+.rkmsg{font-size:13px;opacity:.85;padding:18px 0}#rkmine{font-size:15px;font-weight:800;color:#ffe45c}#rrank{font-size:15px;font-weight:800;color:#8fe3ff}
+#rkleave{font:inherit;font-size:11px;color:#fff;opacity:.7;background:none;border:0;text-decoration:underline;padding:6px}
+body.land #rankp #rklist{min-height:0}
 .sbtn{font:inherit;font-weight:800;font-size:15px;color:#fff;background:rgba(20,30,50,.6);border:2px solid rgba(255,255,255,.7);border-radius:12px;padding:8px 18px}
 @media (max-height:480px){h1{font-size:26px}.sub{font-size:11px;line-height:1.45}.panel{gap:6px;padding:8px}.big{font-size:18px;padding:8px 36px}.note{font-size:9px}table{font-size:16px}td{padding:2px 12px}#stk{width:124px;height:124px}#knob{width:56px;height:56px}#bact{height:70px}#bdash{height:62px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 82px)}.pal button{width:21px;height:21px}.seg button{padding:6px 14px;font-size:13px}#title .tt,#title .bb{gap:5px}}
 @media (max-width:380px){.pal button{width:21px;height:21px}.pal{gap:4px}}
@@ -113,7 +124,7 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
       <div class="prow"><span>ヘルメット</span><div class="pal" data-k="h"></div></div>
       <div class="prow"><span>バイク</span><div class="pal" data-k="b"></div></div>
     </div>
-    <button class="big" id="go">スタート</button><button class="sbtn" id="nopen">友達と対戦（4人まで）</button>
+    <button class="big" id="go">スタート</button><div class="brow"><button class="sbtn" id="nopen">友達と対戦（4人まで）</button><button class="sbtn" id="ropen">ランキング</button></div>
     <div id="tbest" class="sub"></div>
     <div id="ctlbox"><div class="crow"><span>操作</span><div class="seg" id="ctl"><button data-c="s">スティック</button><button data-c="b">矢印ボタン</button><button data-c="g">傾ける</button></div><div class="seg" id="hand"><button data-h="r">右きき</button><button data-h="l">左きき</button></div></div>
     <div id="ctlmsg" class="sub"></div>
@@ -124,8 +135,18 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 <div class="panel" id="result" hidden>
   <h1 style="font-size:40px">ゴール！</h1>
   <table><tr><td>向き</td><td id="rdir"></td></tr><tr><td>順位</td><td id="rpl"></td></tr><tr><td>タイム（3周）</td><td id="rtm"></td></tr><tr><td>いちばん速い1周</td><td id="rbl"></td></tr><tr><td>ナイスジャンプ</td><td id="rni"></td></tr><tr><td>ドリフトの合計点</td><td id="rdf"></td></tr><tr><td>ウィリー 最長</td><td id="rwh"></td></tr></table>
-  <div id="rnet" hidden></div><div id="rbest"></div>
-  <button class="big" id="again">もう一度</button><button class="sbtn" id="tomenu">メニューにもどる</button><a class="iglink" href="https://www.instagram.com/doronko_enduro/" target="_blank" rel="noopener">どろんこエンデューロのインスタグラム</a>
+  <div id="rnet" hidden></div><div id="rbest"></div><div id="rrank"></div>
+  <button class="big" id="again">もう一度</button><button class="sbtn" id="rrk">ランキング</button><button class="sbtn" id="tomenu">メニューにもどる</button><a class="iglink" href="https://www.instagram.com/doronko_enduro/" target="_blank" rel="noopener">どろんこエンデューロのインスタグラム</a>
+</div>
+<div class="panel" id="rankp" hidden>
+  <h1 style="font-size:26px">みんなのランキング</h1>
+  <div class="seg" id="rktab"></div>
+  <div id="rklist"></div>
+  <div id="rkmine"></div>
+  <div class="nrow">名前 <input id="rkname" maxlength="8" placeholder="ニックネーム"></div>
+  <div id="rknote" class="sub"></div>
+  <div class="nrow"><button class="sbtn" id="rkclose">とじる</button></div>
+  <button id="rkleave"></button>
 </div>
 <div class="panel" id="netp" hidden>
   <h1 style="font-size:28px">友達と対戦</h1>
@@ -139,6 +160,6 @@ body.land #title h1 br{display:none}body.land #title h1{font-size:clamp(20px,4.1
 <div id="cm" hidden><video id="cmv" playsinline preload="none"></video><button id="cmskip">スキップ ▶</button><div id="cmend" hidden><img src="icon.jpg" alt=""><b>どろんこエンデューロ</b><span>Google Play で近日配信予定！<br>最新情報はインスタグラムで</span><a id="cmig" href="https://www.instagram.com/doronko_enduro/" target="_blank" rel="noopener">インスタグラムを見る</a><button id="cmclose">とじる</button></div></div>
 <!-- レースのあとに流すCM。動画の場所を並べる（例：["cm/a.mp4","cm/b.mp4"]）。空なら流さない -->
 <script>window.MOTARD_VISIT = { projectId: 'doronko-enduro', apiKey: 'AIzaSyDt5kktegNuPSwBLiqeHCZqy-HBGJ6ddpc' }; window.MOTARD_OPEN = false; window.MOTARD_HIKI = true; /* true にすると、S字でカメラを引く */ /* true にすると、コースの外も自由に走れる */ window.MOTARD_CM = ["cm/jissha.mp4","cm/original-drift.mp4","cm/real2-kirikae.mp4","cm/real1-drift.mp4"];</script>
-<script src="game.js?v=52e8416b"></script>
+<script src="game.js?v=2e2d2bc5"></script>
 </body>
 </html>
